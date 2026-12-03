@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SECURITY LAB</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        font-family: "맑은 고딕", sans-serif;
+        background: #F3F5F2;
+        color: #26352D;
+    }
+
+    /* 상단 네비게이션 */
+    #main-navigation {
+        background: #172A21;
+        color: white;
+        padding: 0 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 75px;
+    }
+
+    .logo {
+        font-size: 23px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .outer-menu {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .outer-menu-item {
+        position: relative;
+        padding: 28px 20px;
+        cursor: pointer;
+    }
+
+    .menu-title {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .inner-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 180px;
+        padding: 8px 0;
+        margin: 0;
+        list-style: none;
+        background: #263B30;
+        z-index: 1000;
+        border-radius: 0 0 6px 6px;
+    }
+
+    .outer-menu-item:hover .inner-menu,
+    .outer-menu-item:focus-within .inner-menu {
+        display: block;
+    }
+
+    .inner-menu-item a {
+        display: block;
+        padding: 12px 18px;
+        color: #E7EEE9;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    .inner-menu-item a:hover {
+        background: #405C49;
+    }
+
+    /* 메인 소개 */
+    .hero {
+        background: #21392C;
+        color: white;
+        padding: 55px 8%;
+    }
+
+    .hero small {
+        color: #A9C7B1;
+        letter-spacing: 3px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+        margin: 15px 0;
+    }
+
+    .hero p {
+        color: #CEDBD1;
+        line-height: 1.8;
+    }
+
+    /* 본문 레이아웃 */
+    .container {
+        display: grid;
+        grid-template-columns: 1fr 270px;
+        gap: 25px;
+        max-width: 1200px;
+        margin: 35px auto;
+        padding: 0 20px;
+    }
+
+    .section-title {
+        font-size: 21px;
+        margin-bottom: 18px;
+    }
+
+    .search-area {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    input, select, textarea {
+        padding: 12px;
+        border: 1px solid #D5DDD7;
+        border-radius: 5px;
+        font-size: 14px;
+        background: white;
+    }
+
+    #search {
+        flex: 1;
+    }
+
+    /* 기술 카드 */
+    .card-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .tech-card {
+        background: white;
+        border: 1px solid #E0E6E1;
+        border-radius: 8px;
+        padding: 20px;
+    }
+
+    .category {
+        font-size: 11px;
+        color: #548263;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .tech-card h3 {
+        margin: 10px 0;
+    }
+
+    .tech-card p {
+        color: #718078;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .favorite-btn {
+        border: 1px solid #C9D5CB;
+        background: white;
+        color: #405C49;
+        border-radius: 5px;
+        padding: 8px 13px;
+        cursor: pointer;
+    }
+
+    .favorite-btn.active {
+        background: #263B30;
+        color: white;
+    }
+
+    /* 사이드바 */
+    .sidebar {
+        background: white;
+        border: 1px solid #E0E6E1;
+        border-radius: 8px;
+        padding: 20px;
+        height: fit-content;
+    }
+
+    .side-box {
+        border-bottom: 1px solid #E8EDE9;
+        padding: 15px 0;
+    }
+
+    .side-box:last-child {
+        border-bottom: none;
+    }
+
+    .side-box h3 {
+        font-size: 14px;
+    }
+
+    .count {
+        font-size: 25px;
+        font-weight: bold;
+        color: #42694D;
+    }
+
+    #favorite-list {
+        padding-left: 18px;
+        font-size: 12px;
+        line-height: 2;
+        color: #65766A;
+    }
+
+    /* 주제 등록 */
+    .register-area {
+        margin-top: 35px;
+        padding: 25px;
+        background: white;
+        border: 1px solid #E0E6E1;
+        border-radius: 8px;
+    }
+
+    .register-area input,
+    .register-area select,
+    .register-area textarea {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    .register-area textarea {
+        height: 85px;
+        resize: vertical;
+    }
+
+    .submit-btn {
+        background: #263B30;
+        color: white;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    #message {
+        font-size: 13px;
+        margin-top: 10px;
+    }
+
+    footer {
+        background: #172A21;
+        color: #B9C9BE;
+        text-align: center;
+        padding: 25px;
+        font-size: 12px;
+    }
+
+    @media (max-width: 750px) {
+        #main-navigation {
+            flex-wrap: wrap;
+            padding: 10px 4%;
+        }
+        .outer-menu-item {
+            padding: 15px 8px;
+        }
+        .container {
+            grid-template-columns: 1fr;
+        }
+        .card-list {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 상단 메뉴 -->
+<nav id="main-navigation">
+    <div class="logo">SECURITY LAB.</div>
+
+    <ul class="outer-menu">
+        <li class="outer-menu-item">
+            <span class="menu-title">보안 분야 ▾</span>
+            <ul class="inner-menu">
+                <li class="inner-menu-item"><a href="#tech">Network Security</a></li>
+                <li class="inner-menu-item"><a href="#tech">System Security</a></li>
+                <li class="inner-menu-item"><a href="#tech">Web Security</a></li>
+                <li class="inner-menu-item"><a href="#tech">Reverse Engineering</a></li>
+            </ul>
+        </li>
+
+        <li class="outer-menu-item">
+            <span class="menu-title">학습 자료 ▾</span>
+            <ul class="inner-menu">
+                <li class="inner-menu-item"><a href="#register">Security Fundamentals</a></li>
+                <li class="inner-menu-item"><a href="#register">Vulnerability Analysis</a></li>
+                <li class="inner-menu-item"><a href="#register">Research Notes</a></li>
+            </ul>
+        </li>
+
+        <li class="outer-menu-item">
+            <span class="menu-title">실습실 ▾</span>
+            <ul class="inner-menu">
+                <li class="inner-menu-item"><a href="#tech">CTF Challenges</a></li>
+                <li class="inner-menu-item"><a href="#tech">Linux Lab</a></li>
+                <li class="inner-menu-item"><a href="#tech">Packet Analysis</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+
+<!-- 소개 영역 -->
+<header class="hero">
+    <small>EXPLORE · ANALYZE · PROTECT</small>
+    <h1>Welcome to Security Lab.</h1>
+    <p>
+        보안 기술을 탐색하고 새로운 지식을 발견하세요.<br>
+        나만의 연구 주제를 기록하고 학습 자료를 관리할 수 있습니다.
+    </p>
+</header>
+
+<!-- 본문 -->
+<div class="container">
+
+    <main>
+        <h2 class="section-title" id="tech">Explore Security Topics</h2>
+
+        <!-- 검색 및 분류 -->
+        <div class="search-area">
+            <input type="text" id="search"
+                   placeholder="보안 기술 및 학습 주제 검색...">
+
+            <select id="category-filter">
+                <option value="all">전체 분야</option>
+                <option value="Network">Network</option>
+                <option value="System">System</option>
+                <option value="Web">Web</option>
+                <option value="Reverse">Reverse</option>
+            </select>
+        </div>
+
+        <!-- 기술 목록 -->
+        <div class="card-list" id="card-list">
+
+            <article class="tech-card" data-category="Network">
+                <span class="category">NETWORK SECURITY</span>
+                <h3>Packet Analysis</h3>
+                <p>네트워크 패킷을 분석하고 통신 과정과 이상 트래픽을 이해합니다.</p>
+                <button class="favorite-btn">♡ 찜하기</button>
+            </article>
+
+            <article class="tech-card" data-category="System">
+                <span class="category">SYSTEM SECURITY</span>
+                <h3>Operating System</h3>
+                <p>운영체제의 구조와 프로세스 및 메모리 보호 기법을 학습합니다.</p>
+                <button class="favorite-btn">♡ 찜하기</button>
+            </article>
+
+            <article class="tech-card" data-category="Web">
+                <span class="category">WEB SECURITY</span>
+                <h3>SQL Injection</h3>
+                <p>웹 애플리케이션의 입력 검증과 데이터베이스 보안 취약점을 분석합니다.</p>
+                <button class="favorite-btn">♡ 찜하기</button>
+            </article>
+
+            <article class="tech-card" data-category="Reverse">
+                <span class="category">REVERSE ENGINEERING</span>
+                <h3>Binary Analysis</h3>
+                <p>실행 파일의 구조와 어셈블리 코드를 분석하는 방법을 학습합니다.</p>
+                <button class="favorite-btn">♡ 찜하기</button>
+            </article>
+
+        </div>
+
+        <!-- 학습 주제 등록 -->
+        <section class="register-area" id="register">
+            <h2 class="section-title">Add Research Topic</h2>
+            <p>새롭게 공부하고 싶은 보안 주제를 등록하세요.</p>
+
+            <form id="topic-form">
+                <input type="text" id="topic-title"
+                       placeholder="연구 주제 제목">
+
+                <select id="topic-category">
+                    <option value="">분야 선택</option>
+                    <option value="Network">Network</option>
+                    <option value="System">System</option>
+                    <option value="Web">Web</option>
+                    <option value="Reverse">Reverse</option>
+                </select>
+
+                <textarea id="topic-description"
+                          placeholder="주제에 대한 간단한 설명 (5~120자)"></textarea>
+
+                <button type="submit" class="submit-btn">
+                    + 주제 등록하기
+                </button>
+            </form>
+
+            <p id="message"></p>
+        </section>
+    </main>
+
+    <!-- 사이드바 -->
+    <aside class="sidebar">
+        <h2 class="section-title">My Research</h2>
+
+        <div class="side-box">
+            <h3>MY BOOKMARKS</h3>
+            <div class="count" id="favorite-count">0</div>
+            <small>관심 기술</small>
+            <ul id="favorite-list"></ul>
+        </div>
+
+        <div class="side-box">
+            <h3>MY RESEARCH</h3>
+            <div class="count" id="research-count">0</div>
+            <small>등록한 연구 주제</small>
+        </div>
+
+        <div class="side-box">
+            <h3>LAB GUIDE</h3>
+            <p style="font-size:12px; line-height:1.8;">
+                01. 기술 탐색하기<br>
+                02. 관심 주제 저장하기<br>
+                03. 새로운 연구 주제 등록하기
+            </p>
+        </div>
+    </aside>
+
+</div>
+
+<footer>
+    SECURITY LAB. | Explore. Analyze. Protect.
+</footer>
+
+<script>
+// 1. 검색: input 이벤트
+// 검색어가 입력될 때마다 제목과 설명을 검색하고 목록을 갱신한다.
+function filterCards() {
+    let keyword = $("#search").val().trim().toLowerCase();
+    let category = $("#category-filter").val();
+
+    $(".tech-card").each(function() {
+        let title = $(this).find("h3").text().toLowerCase();
+        let description = $(this).find("p").text().toLowerCase();
+        let cardCategory = $(this).attr("data-category");
+
+        let matchesKeyword =
+            title.includes(keyword) || description.includes(keyword);
+
+        let matchesCategory =
+            category === "all" || category === cardCategory;
+
+        $(this).toggle(matchesKeyword && matchesCategory);
+    });
+}
+
+$("#search").on("input", function() {
+    filterCards();
+});
+
+// 2. 분야 분류: change 이벤트
+// 선택한 분야에 해당하는 기술 카드만 표시한다.
+$("#category-filter").on("change", function() {
+    filterCards();
+});
+
+// 3. 찜하기: click 이벤트
+// 찜 버튼을 누르면 상태를 변경하고 사이드바의 개수를 갱신한다.
+$(".card-list").on("click", ".favorite-btn", function() {
+    let button = $(this);
+    let title = button.closest(".tech-card").find("h3").text();
+
+    button.toggleClass("active");
+
+    if (button.hasClass("active")) {
+        button.text("♥ 찜 완료");
+    } else {
+        button.text("♡ 찜하기");
+    }
+
+    updateFavorites();
+});
+
+// 찜 목록 갱신
+function updateFavorites() {
+    let favorites = $(".favorite-btn.active");
+    $("#favorite-count").text(favorites.length);
+
+    $("#favorite-list").empty();
+
+    favorites.each(function() {
+        let title = $(this).closest(".tech-card")
+                           .find("h3").text();
+
+        // 사용자 입력이나 카드 제목은 text()로 표시
+        $("<li>").text(title).appendTo("#favorite-list");
+    });
+}
+
+// 4. 주제 등록: submit 이벤트
+// 빈 값, 글자 수, 분야 선택을 확인한 후 새로운 카드를 추가한다.
+$("#topic-form").on("submit", function(event) {
+    event.preventDefault();
+
+    let title = $("#topic-title").val().trim();
+    let category = $("#topic-category").val();
+    let description = $("#topic-description").val().trim();
+
+    if (title === "" || category === "" || description === "") {
+        $("#message").css("color", "red")
+                     .text("모든 항목을 입력해 주세요.");
+        return;
+    }
+
+    if (title.length < 2 || title.length > 30) {
+        $("#message").css("color", "red")
+                     .text("제목은 2~30자로 입력해 주세요.");
+        return;
+    }
+
+    if (description.length < 5 || description.length > 120) {
+        $("#message").css("color", "red")
+                     .text("설명은 5~120자로 입력해 주세요.");
+        return;
+    }
+
+    // HTML 문자열 삽입 대신 jQuery의 text()로 안전하게 구성
+    let card = $("<article>").addClass("tech-card")
+                             .attr("data-category", category);
+
+    $("<span>").addClass("category")
+               .text(category.toUpperCase() + " SECURITY")
+               .appendTo(card);
+
+    $("<h3>").text(title).appendTo(card);
+    $("<p>").text(description).appendTo(card);
+
+    $("<button>").addClass("favorite-btn")
+                 .text("♡ 찜하기")
+                 .appendTo(card);
+
+    $("#card-list").append(card);
+
+    // 등록 후 검색과 분류 조건을 적용
+    filterCards();
+
+    $("#research-count").text(
+        $(".tech-card").length - 4
+    );
+
+    $("#message").css("color", "#42694D")
+                 .text("연구 주제가 성공적으로 등록되었습니다.");
+
+    $("#topic-form")[0].reset();
+});
+</script>
+
+</body>
+</html>

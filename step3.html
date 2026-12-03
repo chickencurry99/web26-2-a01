@@ -1,0 +1,1069 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECURITY LAB</title>
+
+    <!-- jQuery 연결 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080F1C;
+            color: #EAF1F7;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        /* 상단 헤더 */
+        header {
+            width: 100%;
+            height: 75px;
+            background: #101B2B;
+            border-bottom: 1px solid #26374B;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #49E6C1;
+            letter-spacing: 1px;
+        }
+
+        /* 상단 메뉴 */
+        .nav {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav > li {
+            position: relative;
+            padding: 25px 0;
+            font-size: 14px;
+            color: #D6E0EB;
+            cursor: pointer;
+        }
+
+        .nav > li:hover {
+            color: #49E6C1;
+        }
+
+        /* 드롭다운 메뉴 */
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 65px;
+            left: -15px;
+            width: 190px;
+            background: #17263A;
+            border: 1px solid #30445D;
+            border-radius: 8px;
+            list-style: none;
+            overflow: hidden;
+        }
+
+        .dropdown li {
+            padding: 12px 16px;
+            font-size: 13px;
+            color: #C7D3E0;
+        }
+
+        .dropdown li:hover {
+            background: #243A50;
+            color: #49E6C1;
+        }
+
+        /* 마우스를 올리면 하위 메뉴 표시 */
+        .nav > li:hover .dropdown {
+            display: block;
+        }
+
+        /* 메인 배너 */
+        .hero {
+            min-height: 340px;
+            padding: 75px 8%;
+            background:
+                linear-gradient(90deg, rgba(8,15,28,0.97), rgba(8,15,28,0.55)),
+                url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-label {
+            color: #49E6C1;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: #B6C4D4;
+            max-width: 520px;
+            font-size: 15px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 11px 22px;
+            background: #49E6C1;
+            color: #08151D;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        /* 통계 영역 */
+        .stats {
+            display: flex;
+            gap: 60px;
+            padding: 28px 8%;
+            background: #101B2B;
+            border-bottom: 1px solid #26374B;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 24px;
+            color: #49E6C1;
+        }
+
+        .stat span {
+            color: #8FA1B5;
+            font-size: 12px;
+        }
+
+        /* 전체 콘텐츠 */
+        .container {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 270px;
+            gap: 35px;
+            padding: 55px 8%;
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: #8FA1B5;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        /* 검색 및 필터 */
+        .filter-area {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .filter-area input,
+        .filter-area select {
+            background: #142237;
+            color: #EAF1F7;
+            border: 1px solid #30445D;
+            border-radius: 5px;
+            padding: 12px;
+            outline: none;
+        }
+
+        .filter-area input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .filter-area select {
+            width: 160px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #49E6C1;
+        }
+
+        /* 연구 카드 */
+        .card-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .tech-card {
+            background: #111F32;
+            border: 1px solid #26374B;
+            border-radius: 9px;
+            overflow: hidden;
+            transition: 0.2s;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-4px);
+            border-color: #49E6C1;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 18px;
+        }
+
+        .card-category {
+            color: #49E6C1;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .card-content h3 {
+            margin: 8px 0;
+            font-size: 18px;
+        }
+
+        .card-content p {
+            color: #9BAEC2;
+            font-size: 13px;
+            min-height: 42px;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+        }
+
+        .card-number {
+            color: #71869D;
+            font-size: 11px;
+        }
+
+        .favorite-btn {
+            border: 1px solid #40536A;
+            color: #B7C6D6;
+            background: transparent;
+            border-radius: 5px;
+            padding: 7px 11px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .favorite-btn.active {
+            color: #49E6C1;
+            border-color: #49E6C1;
+            background: rgba(73,230,193,0.08);
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            color: #8FA1B5;
+            text-align: center;
+            padding: 35px;
+            border: 1px dashed #30445D;
+            border-radius: 8px;
+        }
+
+        /* 사이드바 */
+        aside {
+            background: #111F32;
+            border: 1px solid #26374B;
+            border-radius: 9px;
+            padding: 22px;
+            height: fit-content;
+        }
+
+        .side-box {
+            margin-bottom: 25px;
+        }
+
+        .side-box h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .side-box p {
+            color: #91A3B7;
+            font-size: 12px;
+        }
+
+        .side-count {
+            color: #49E6C1;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        #favorite-list {
+            list-style: none;
+            color: #AFC0D1;
+            font-size: 12px;
+        }
+
+        #favorite-list li {
+            padding: 6px 0;
+            border-bottom: 1px solid #26374B;
+        }
+
+        /* 연구 주제 등록 */
+        .register-section {
+            margin: 0 8% 60px;
+            padding: 30px;
+            background: #111F32;
+            border: 1px solid #26374B;
+            border-radius: 9px;
+        }
+
+        .register-section h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .register-section > p {
+            color: #91A3B7;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 13px;
+            color: #C7D3E0;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: #0B1728;
+            border: 1px solid #30445D;
+            border-radius: 5px;
+            color: #EAF1F7;
+            outline: none;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            background: #49E6C1;
+            color: #08151D;
+            border: none;
+            border-radius: 5px;
+            padding: 12px 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: #72F2D2;
+        }
+
+        #form-message {
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #71869D;
+            background: #101B2B;
+            font-size: 12px;
+        }
+
+        @media (max-width: 800px) {
+            header {
+                padding: 0 5%;
+            }
+
+            .nav {
+                gap: 14px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                padding: 35px 5%;
+            }
+
+            .register-section {
+                margin: 0 5% 40px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            header {
+                height: auto;
+                align-items: flex-start;
+                flex-direction: column;
+                padding-top: 15px;
+            }
+
+            .nav {
+                gap: 18px;
+                flex-wrap: wrap;
+            }
+
+            .nav > li {
+                padding: 12px 0;
+            }
+
+            .dropdown {
+                top: 40px;
+            }
+
+            .hero {
+                padding: 55px 5%;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .stats {
+                gap: 25px;
+                padding: 22px 5%;
+            }
+
+            .card-list {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-area {
+                flex-direction: column;
+            }
+
+            .filter-area select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 상단 헤더 및 드롭다운 메뉴 -->
+    <header>
+        <a href="#" class="logo">CHICKEN CURRY's SECURITY LAB.</a>
+
+        <ul class="nav">
+            <li>
+                Research
+                <ul class="dropdown">
+                    <li><a href="#research">All Research</a></li>
+                    <li><a href="#research">Network Security</a></li>
+                    <li><a href="#research">System Security</a></li>
+                </ul>
+            </li>
+
+            <li>
+                Resources
+                <ul class="dropdown">
+                    <li><a href="#research">Study Materials</a></li>
+                    <li><a href="#register">Research Notes</a></li>
+                </ul>
+            </li>
+
+            <li>
+                Lab
+                <ul class="dropdown">
+                    <li><a href="#register">Submit Research</a></li>
+                    <li><a href="#about">About Lab</a></li>
+                </ul>
+            </li>
+        </ul>
+    </header>
+
+    <!-- 메인 배너 -->
+    <section class="hero">
+        <div class="hero-label">CYBERSECURITY RESEARCH PLATFORM</div>
+
+        <h1>Chickencurry99<br>Secure Lab</h1>
+
+        <p>
+            Explore the world of cybersecurity.
+            Discover new technologies, study security systems,
+            and share your own research.
+        </p>
+
+        <a href="#research" class="hero-button">EXPLORE RESEARCH →</a>
+    </section>
+
+    <!-- 통계 -->
+    <section class="stats">
+        <div class="stat">
+            <strong id="research-count">4</strong>
+            <span>RESEARCH TOPICS</span>
+        </div>
+
+        <div class="stat">
+            <strong id="favorite-count">0</strong>
+            <span>SAVED TOPICS</span>
+        </div>
+
+        <div class="stat">
+            <strong id="contribution-count">0</strong>
+            <span>MY CONTRIBUTIONS</span>
+        </div>
+    </section>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="container">
+
+        <section id="research">
+            <h2 class="section-title">Explore Research</h2>
+
+            <p class="section-description">
+                Discover various topics in computer security and cybersecurity.
+            </p>
+
+            <!-- 검색 및 카테고리 필터 -->
+            <div class="filter-area">
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search research topics..."
+                >
+
+                <select id="category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="Network">Network Security</option>
+                    <option value="System">System Security</option>
+                    <option value="Web">Web Security</option>
+                    <option value="Reverse">Reverse Engineering</option>
+                </select>
+            </div>
+
+            <!-- 연구 카드 목록 -->
+            <div class="card-list" id="card-list">
+
+                <article class="tech-card" data-category="Network">
+                    <img
+                        class="card-image"
+                        src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80"
+                        alt="Network server"
+                    >
+
+                    <div class="card-content">
+                        <span class="card-category">NETWORK SECURITY</span>
+                        <h3 class="card-title">Packet Analysis</h3>
+                        <p class="card-description">
+                            Analyze network traffic and understand packet structures.
+                        </p>
+
+                        <div class="card-bottom">
+                            <span class="card-number">NETWORK</span>
+                            <button class="favorite-btn">♡ Save</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tech-card" data-category="System">
+                    <img
+                        class="card-image"
+                        src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
+                        alt="Computer hardware"
+                    >
+
+                    <div class="card-content">
+                        <span class="card-category">SYSTEM SECURITY</span>
+                        <h3 class="card-title">Operating System</h3>
+                        <p class="card-description">
+                            Study operating system structures and memory management.
+                        </p>
+
+                        <div class="card-bottom">
+                            <span class="card-number">SYSTEM</span>
+                            <button class="favorite-btn">♡ Save</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tech-card" data-category="Web">
+                    <img
+                        class="card-image"
+                        src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80"
+                        alt="Cybersecurity"
+                    >
+
+                    <div class="card-content">
+                        <span class="card-category">WEB SECURITY</span>
+                        <h3 class="card-title">SQL Injection</h3>
+                        <p class="card-description">
+                            Understand web vulnerabilities and database security.
+                        </p>
+
+                        <div class="card-bottom">
+                            <span class="card-number">WEB</span>
+                            <button class="favorite-btn">♡ Save</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tech-card" data-category="Reverse">
+                    <img
+                        class="card-image"
+                        src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80"
+                        alt="Programming code"
+                    >
+
+                    <div class="card-content">
+                        <span class="card-category">REVERSE ENGINEERING</span>
+                        <h3 class="card-title">Binary Analysis</h3>
+                        <p class="card-description">
+                            Explore executable files and analyze program behavior.
+                        </p>
+
+                        <div class="card-bottom">
+                            <span class="card-number">REVERSE</span>
+                            <button class="favorite-btn">♡ Save</button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 사이드바 -->
+        <aside id="about">
+
+            <div class="side-box">
+                <h3>My Research</h3>
+                <p>Manage your saved research topics.</p>
+            </div>
+
+            <div class="side-box">
+                <h3>Saved Topics</h3>
+                <div class="side-count" id="side-favorite-count">0</div>
+                <ul id="favorite-list">
+                    <li>No saved topics yet.</li>
+                </ul>
+            </div>
+
+            <div class="side-box">
+                <h3>My Contributions</h3>
+                <div class="side-count" id="side-contribution-count">0</div>
+                <p>Topics submitted by you.</p>
+            </div>
+
+            <div class="side-box">
+                <h3>About Lab</h3>
+                <p>
+                    A research space for students interested in
+                    computer security and cybersecurity.
+                </p>
+            </div>
+
+        </aside>
+    </main>
+
+    <!-- 연구 주제 등록 -->
+    <section class="register-section" id="register">
+        <h2>Submit Your Research</h2>
+
+        <p>
+            Share your own cybersecurity research topic with the community.
+        </p>
+
+        <form id="topic-form">
+
+            <div class="form-group">
+                <label for="topic-title">Research Title</label>
+                <input
+                    type="text"
+                    id="topic-title"
+                    placeholder="Enter research title"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="topic-category">Category</label>
+
+                <select id="topic-category">
+                    <option value="">Select Category</option>
+                    <option value="Network">Network Security</option>
+                    <option value="System">System Security</option>
+                    <option value="Web">Web Security</option>
+                    <option value="Reverse">Reverse Engineering</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="topic-description">Research Description</label>
+
+                <textarea
+                    id="topic-description"
+                    placeholder="Describe your research topic"
+                ></textarea>
+            </div>
+
+            <button type="submit" class="submit-button">
+                REGISTER RESEARCH
+            </button>
+
+            <p id="form-message"></p>
+        </form>
+    </section>
+
+    <footer>
+        © 2026 SECURITY LAB. All Rights Reserved.
+    </footer>
+
+
+    <script>
+        /*
+        ==========================================
+        SECURITY LAB - jQuery Event Functions
+        ==========================================
+
+        이 페이지는 컴퓨터 보안에 관심 있는 학생들이
+        연구 주제를 검색하고, 저장하고, 직접 등록할 수 있도록 만든 페이지이다.
+
+        사용한 jQuery 이벤트:
+        1. input  : 검색어 입력
+        2. change : 카테고리 변경
+        3. click  : 즐겨찾기 버튼 클릭
+        4. submit : 연구 주제 등록
+        */
+
+
+        // 검색과 카테고리 필터에 따라 연구 카드를 화면에 표시하는 함수
+        function filterCards() {
+
+            // 검색창에 입력한 값과 선택한 카테고리를 가져온다.
+            let keyword = $("#search").val().toLowerCase();
+            let category = $("#category-filter").val();
+
+            let visibleCount = 0;
+
+            // 모든 연구 카드를 하나씩 확인한다.
+            $(".tech-card").each(function () {
+
+                let title = $(this).find(".card-title").text().toLowerCase();
+                let description = $(this).find(".card-description").text().toLowerCase();
+                let cardCategory = $(this).attr("data-category");
+
+                // 제목 또는 설명에 검색어가 포함되어 있는지 확인한다.
+                let matchesKeyword =
+                    title.includes(keyword) || description.includes(keyword);
+
+                // 선택한 카테고리와 카드의 카테고리가 일치하는지 확인한다.
+                let matchesCategory =
+                    category === "all" || category === cardCategory;
+
+                // 검색어와 카테고리 조건을 모두 만족하면 카드를 보여준다.
+                if (matchesKeyword && matchesCategory) {
+                    $(this).show();
+                    visibleCount++;
+                } else {
+                    $(this).hide();
+                }
+            });
+
+            // 검색 결과가 없으면 안내 문구를 보여준다.
+            $("#no-result").remove();
+
+            if (visibleCount === 0) {
+                $("#card-list").append(
+                    '<p id="no-result" class="empty-message">No research topics found.</p>'
+                );
+            }
+        }
+
+
+        // 즐겨찾기 목록과 숫자를 갱신하는 함수
+        function updateFavorites() {
+
+            // 현재 active 클래스가 붙은 즐겨찾기 버튼을 찾는다.
+            let favoriteButtons = $(".favorite-btn.active");
+
+            // 상단 및 사이드바의 즐겨찾기 개수를 변경한다.
+            let count = favoriteButtons.length;
+
+            $("#favorite-count").text(count);
+            $("#side-favorite-count").text(count);
+
+            // 기존 즐겨찾기 목록을 비운다.
+            $("#favorite-list").empty();
+
+            // 저장된 연구 주제를 사이드바에 하나씩 추가한다.
+            if (count === 0) {
+                $("#favorite-list").append(
+                    $("<li>").text("No saved topics yet.")
+                );
+            } else {
+                favoriteButtons.each(function () {
+
+                    let title = $(this)
+                        .closest(".tech-card")
+                        .find(".card-title")
+                        .text();
+
+                    // 제목은 text()를 사용해 일반 텍스트로 출력한다.
+                    $("#favorite-list").append(
+                        $("<li>").text(title)
+                    );
+                });
+            }
+        }
+
+
+        // 새로 등록한 연구 주제의 개수를 갱신하는 함수
+        function updateContributionCount() {
+
+            let count = $(".tech-card[data-new='true']").length;
+
+            $("#contribution-count").text(count);
+            $("#side-contribution-count").text(count);
+        }
+
+
+        /*
+        ------------------------------------------
+        이벤트 1. 검색어 입력 이벤트
+        ------------------------------------------
+
+        선택자(Selector): #search
+        이벤트 종류: input
+
+        검색창에 글자를 입력하거나 지우면 이벤트가 발생한다.
+        입력한 검색어와 일치하는 연구 카드만 화면에 표시한다.
+        */
+
+        $("#search").on("input", function () {
+
+            filterCards();
+
+        });
+
+
+        /*
+        ------------------------------------------
+        이벤트 2. 카테고리 변경 이벤트
+        ------------------------------------------
+
+        선택자(Selector): #category-filter
+        이벤트 종류: change
+
+        카테고리 선택을 변경하면 이벤트가 발생한다.
+        선택한 분야에 해당하는 연구 카드만 화면에 표시한다.
+        */
+
+        $("#category-filter").on("change", function () {
+
+            filterCards();
+
+        });
+
+
+        /*
+        ------------------------------------------
+        이벤트 3. 즐겨찾기 버튼 클릭 이벤트
+        ------------------------------------------
+
+        선택자(Selector): #card-list .favorite-btn
+        이벤트 종류: click
+
+        연구 카드 안의 즐겨찾기 버튼을 클릭하면 이벤트가 발생한다.
+
+        첫 번째 클릭: 즐겨찾기 등록
+        두 번째 클릭: 즐겨찾기 취소
+
+        화면에서는 버튼의 색상과 문구가 바뀌고,
+        사이드바의 저장 목록과 저장 개수가 함께 변경된다.
+
+        이벤트 위임 방식을 사용했기 때문에
+        새로 등록한 연구 카드의 즐겨찾기 버튼에도 적용된다.
+        */
+
+        $("#card-list").on("click", ".favorite-btn", function () {
+
+            // 클릭한 버튼의 active 클래스를 추가하거나 제거한다.
+            $(this).toggleClass("active");
+
+            // 즐겨찾기 상태에 따라 버튼 문구를 변경한다.
+            if ($(this).hasClass("active")) {
+                $(this).text("♥ Saved");
+            } else {
+                $(this).text("♡ Save");
+            }
+
+            // 즐겨찾기 목록과 개수를 갱신한다.
+            updateFavorites();
+
+        });
+
+
+        /*
+        ------------------------------------------
+        이벤트 4. 연구 주제 등록 이벤트
+        ------------------------------------------
+
+        선택자(Selector): #topic-form
+        이벤트 종류: submit
+
+        등록 버튼을 누르면 이벤트가 발생한다.
+
+        입력값이 비어 있거나 형식에 맞지 않으면
+        안내 메시지를 화면에 표시한다.
+
+        모든 조건을 만족하면 새로운 연구 카드가 추가된다.
+
+        제목과 설명은 text()를 사용해 화면에 표시하므로
+        입력된 내용이 HTML 태그로 실행되지 않는다.
+        */
+
+        $("#topic-form").on("submit", function (event) {
+
+            // 폼 제출 시 페이지가 새로고침되는 것을 막는다.
+            event.preventDefault();
+
+            // 입력값을 가져오고 앞뒤 공백을 제거한다.
+            let title = $("#topic-title").val().trim();
+            let category = $("#topic-category").val();
+            let description = $("#topic-description").val().trim();
+
+            // 입력값이 비어 있는지 확인한다.
+            if (title === "" || category === "" || description === "") {
+
+                $("#form-message")
+                    .css("color", "#FF8585")
+                    .text("모든 항목을 입력해주세요.");
+
+                return;
+            }
+
+            // 제목은 2~30자 사이인지 확인한다.
+            if (title.length < 2 || title.length > 30) {
+
+                $("#form-message")
+                    .css("color", "#FF8585")
+                    .text("제목은 2~30자 사이로 입력해주세요.");
+
+                return;
+            }
+
+            // 설명은 5~120자 사이인지 확인한다.
+            if (description.length < 5 || description.length > 120) {
+
+                $("#form-message")
+                    .css("color", "#FF8585")
+                    .text("설명은 5~120자 사이로 입력해주세요.");
+
+                return;
+            }
+
+            // 새로운 연구 카드 생성
+            let newCard = $("<article>")
+                .addClass("tech-card")
+                .attr("data-category", category)
+                .attr("data-new", "true");
+
+            // 이미지 영역
+            let image = $("<img>")
+                .addClass("card-image")
+                .attr(
+                    "src",
+                    "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80"
+                )
+                .attr("alt", "New cybersecurity research");
+
+            // 카드 내용 영역
+            let content = $("<div>").addClass("card-content");
+
+            // 카테고리 표시
+            let categoryText = $("<span>")
+                .addClass("card-category")
+                .text(category.toUpperCase() + " SECURITY");
+
+            // 제목 표시: text()로 일반 텍스트 출력
+            let heading = $("<h3>")
+                .addClass("card-title")
+                .text(title);
+
+            // 설명 표시: text()로 일반 텍스트 출력
+            let paragraph = $("<p>")
+                .addClass("card-description")
+                .text(description);
+
+            // 카드 하단 영역
+            let bottom = $("<div>").addClass("card-bottom");
+
+            let number = $("<span>")
+                .addClass("card-number")
+                .text("NEW RESEARCH");
+
+            let favoriteButton = $("<button>")
+                .addClass("favorite-btn")
+                .text("♡ Save");
+
+            // 생성한 요소들을 카드에 차례대로 추가한다.
+            bottom.append(number, favoriteButton);
+            content.append(categoryText, heading, paragraph, bottom);
+            newCard.append(image, content);
+
+            // 새 연구 카드를 목록 맨 앞에 추가한다.
+            $("#card-list").prepend(newCard);
+
+            // 등록한 연구 개수를 갱신한다.
+            updateContributionCount();
+
+            // 검색 및 카테고리 조건을 다시 적용한다.
+            filterCards();
+
+            // 등록 성공 메시지 표시
+            $("#form-message")
+                .css("color", "#49E6C1")
+                .text("연구 주제가 성공적으로 등록되었습니다.");
+
+            // 등록 후 입력창 초기화
+            $("#topic-title").val("");
+            $("#topic-category").val("");
+            $("#topic-description").val("");
+
+        });
+
+    </script>
+
+</body>
+</html>

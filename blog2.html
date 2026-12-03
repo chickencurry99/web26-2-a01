@@ -1,98 +1,156 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>블로그HTML</title>
+    <title>한화이글스 블로그</title>
+
     <!-- 1. 초기화 -->
     <style>
         * {
-            margin: 0; padding: 0;
+            margin: 0;
+            padding: 0;
             font-family: '맑은 고딕', 'Malgun Gothic', Gothic, sans-serif;
+            box-sizing: border-box;
         }
 
         a { text-decoration: none; }
-
         li { list-style: none; }
+
+        :root {
+            --orange: #F36C21;
+            --orange-light: #FF8A3D;
+            --navy: #172B4D;
+            --navy-light: #30496B;
+            --background: #F3F4F6;
+            --white: #FFFFFF;
+        }
     </style>
+
     <!-- 기본 클래스 -->
     <style>
         .pull-left { float: left; }
         .pull-right { float: right; }
     </style>
+
     <!-- 2. 페이지 구성 -->
     <style>
         body {
-            width: 960px; margin: 0 auto;
-            background: #E6E6E6;
+            width: 960px;
+            margin: 0 auto;
+            background: var(--background);
         }
 
         #page-wrapper {
-            background: white;
-            margin: 40px 0; padding: 10px 20px;
-            border-radius: 5px;
-            box-shadow: 0 2px 6px rgba(100, 100, 100, 0.3);
+            background: var(--white);
+            margin: 40px 0;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(23, 43, 77, 0.08);
+            border-top: 7px solid var(--orange);
         }
     </style>
+
     <!-- 3. 헤더 구성 -->
     <style>
-        #main-header { padding: 40px 50px; }
+        #main-header {
+            padding: 45px 50px;
+            background: var(--navy);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #main-header::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: var(--orange);
+            opacity: 0.15;
+            border-radius: 50%;
+            right: -40px;
+            top: -60px;
+        }
 
         .master-title {
-            font-size: 30px;
-            color: #181818;
+            font-size: 34px;
+            color: var(--white);
+            font-weight: 800;
+            letter-spacing: -1px;
         }
+
         .master-description {
-            font-size: 15px; font-weight: 500;
-            color: #383838;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--orange-light);
+            margin-top: 12px;
+            letter-spacing: 1px;
         }
     </style>
-    <!-- 4. 내비게이션 및 풀다운 메뉴 구성 -->
+
+    <!-- 4. 내비게이션 구성 -->
     <style>
         #main-navigation {
-            border-top: 1px solid #C8C8C8;
-            border-bottom: 1px solid #C8C8C8;
-            margin-bottom: 20px;
-            height: 40px;
+            border-top: 1px solid #EEEEEE;
+            border-bottom: 2px solid var(--navy);
+            margin-bottom: 25px;
+            height: 48px;
         }
 
         .outer-menu-item {
             float: left;
             position: relative;
         }
+
         .outer-menu-item:hover {
-            background: black;
-            color: white;
+            background: var(--orange);
         }
 
         .menu-title {
             display: block;
-            height: 30px; line-height: 30px;
+            height: 40px;
+            line-height: 40px;
             text-align: center;
-            padding: 5px 20px;
+            padding: 0 20px;
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .outer-menu-item:hover .menu-title {
+            color: var(--white);
         }
 
         .inner-menu {
             display: none;
             position: absolute;
-            top: 40px; left: 0;
+            top: 40px;
+            left: 0;
             width: 100%;
             background: white;
-            box-shadow: 0 2px 6px rgba(5, 5, 5, 0.9);
+            box-shadow: 0 4px 12px rgba(23, 43, 77, 0.15);
             z-index: 1000;
             text-align: center;
         }
+
         .inner-menu-item > a {
             display: block;
-            padding: 5px 10px;
-            color: black;
+            padding: 9px 10px;
+            color: var(--navy);
+            font-size: 13px;
         }
+
         .inner-menu-item > a:hover {
-            background: black;
+            background: var(--orange);
             color: white;
         }
     </style>
-    <!-- 5. 검색 양식 추가(내비게이션 내부 검색) -->
+
+    <!-- 5. 검색 양식 -->
     <style>
         .search-bar {
             height: 26px;
@@ -103,34 +161,37 @@
             display: block;
             float: left;
             background-color: #FFFFFF;
-            border: 1px solid #CCCCCC;
+            border: 1px solid #D9DDE3;
             border-radius: 15px 0 0 15px;
-            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
-            width: 120px; height: 24px;
+            width: 120px;
+            height: 24px;
             padding: 0 0 0 10px;
             font-size: 12px;
             color: #555555;
         }
+
         .input-search:focus {
-            border-color: rgba(82, 168, 236, 0.8);
+            border-color: var(--orange);
             outline: 0;
-            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
         }
+
         .input-search-submit {
             display: block;
             float: left;
-            width: 50px; height: 26px;
+            width: 50px;
+            height: 26px;
             border-radius: 0 15px 15px 0;
-            border: 1px solid #CCCCCC;
+            border: none;
             margin-left: -1px;
-            vertical-align: top;
-            display: inline-block;
+            background: var(--orange);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
         }
     </style>
-    <!-- 6. 본문 추가(중앙 내용) -->
+
+    <!-- 6. 본문 구성 -->
     <style>
-        /* body 태그의 너비: 960px */
-        /* #page-wrapper 태그의 padding 속성으로 내용을 너비는 920px */
         #content { overflow: hidden; }
 
         #main-section {
@@ -143,81 +204,162 @@
             width: 200px;
         }
     </style>
-    <!-- 6. 본문 추가(본문 포스트 위쪽) -->
+
+    <!-- 7. 게시글 디자인 -->
     <style>
         article {
-            padding: 0 10px 20px 10px;
-            border-bottom: 1px solid #C8C8C8;
+            padding: 0 15px 25px 15px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #E5E7EB;
         }
 
-        .article-header { padding: 20px 0; }
+        .article-header {
+            padding: 20px 0;
+        }
+
         .article-title {
             font-size: 25px;
-            font-weight: 500;
+            font-weight: 700;
+            color: var(--navy);
             padding-bottom: 10px;
+            letter-spacing: -1px;
         }
-        .article-date { font-size: 13px; }
-        .article-body { font-size: 14px; }
+
+        .article-date {
+            font-size: 12px;
+            color: #999999;
+        }
+
+        .article-body {
+            font-size: 14px;
+            color: #555555;
+            line-height: 1.9;
+        }
+
+        .article-body img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        .article-body p {
+            margin-bottom: 10px;
+        }
     </style>
-    <!-- 6. 본문 추가(사이드 메뉴) -->
+
+    <!-- 8. 사이드 메뉴 -->
     <style>
-        .aside-list { padding: 10px 0 30px 0; }
+        .aside-list {
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #F8F9FB;
+            border-radius: 8px;
+            border: 1px solid #ECEFF3;
+        }
+
         .aside-list > h3 {
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 700;
+            color: var(--navy);
+            padding-bottom: 12px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--orange);
         }
+
+        .aside-list li {
+            padding: 6px 0;
+        }
+
         .aside-list li a {
-            margin-left: 8px;
+            margin-left: 5px;
             font-size: 13px;
             color: #6C6C6C;
         }
-    </style>    
+
+        .aside-list li a:hover {
+            color: var(--orange);
+        }
+    </style>
+
+    <!-- 9. 푸터 -->
+    <style>
+        #main-footer {
+            clear: both;
+            padding: 25px 10px;
+            margin-top: 20px;
+            background: var(--navy);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        #main-footer a {
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        #main-footer a:hover {
+            color: var(--orange-light);
+        }
+    </style>
 </head>
+
 <body>
-    <!--전체를 감싸는 태그-->
+    <!-- 전체를 감싸는 태그 -->
     <div id="page-wrapper">
-        <!--헤더-->
+
+        <!-- 헤더 -->
         <header id="main-header">
             <hgroup>
-                <h1 class="master-title">HTML5 Example Preview</h1>
-                <h2 class="master-description">한빛아카데미</h2>
+                <h1 class="master-title">HANWHA EAGLES</h1>
+                <h2 class="master-description">
+                    WE ARE THE ONE · 한화이글스 이야기
+                </h2>
             </hgroup>
         </header>
-        <!--내비게이션-->
+
+        <!-- 내비게이션 -->
         <nav id="main-navigation">
             <div class="pull-left">
                 <ul class="outer-menu">
+
                     <li class="outer-menu-item">
-                        <span class="menu-title">HTML5</span>
+                        <span class="menu-title">한화이글스</span>
                         <ul class="inner-menu">
-                            <li class="inner-menu-item"><a href="#">데이터</a></li>
-                            <li class="inner-menu-item"><a href="#">데이터</a></li>
+                            <li class="inner-menu-item"><a href="#">구단 소개</a></li>
+                            <li class="inner-menu-item"><a href="#">선수 소개</a></li>
                         </ul>
                     </li>
+
                     <li class="outer-menu-item">
-                        <span class="menu-title">CSS3</span>
+                        <span class="menu-title">경기 이야기</span>
                         <ul class="inner-menu">
-                            <li class="inner-menu-item"><a href="#">데이터</a></li>
-                            <li class="inner-menu-item"><a href="#">데이터</a></li>
-                            <li class="inner-menu-item"><a href="#">데이터</a></li>
+                            <li class="inner-menu-item"><a href="#">경기 일정</a></li>
+                            <li class="inner-menu-item"><a href="#">경기 결과</a></li>
+                            <li class="inner-menu-item"><a href="#">경기 리뷰</a></li>
                         </ul>
                     </li>
+
                     <li class="outer-menu-item">
-                        <span class="menu-title">JavaScript</span>
+                        <span class="menu-title">이글스 소식</span>
                         <ul class="inner-menu">
-                            <li class="inner-menu-item"><a href="#">데이터</a></li>
-                            <li class="inner-menu-item"><a href="#">데이터</a></li>
-                            <li class="inner-menu-item"><a href="#">데이터</a></li>
-                            <li class="inner-menu-item"><a href="#">데이터</a></li>
-                            <li class="inner-menu-item"><a href="#">데이터</a></li>
-                            <li class="inner-menu-item"><a href="#">데이터</a></li>
-                            <li class="inner-menu-item"><a href="#">데이터</a></li>
-                            <li class="inner-menu-item"><a href="#">데이터</a></li>
+                            <li class="inner-menu-item"><a href="#">구단 소식</a></li>
+                            <li class="inner-menu-item"><a href="#">선수 소식</a></li>
+                            <li class="inner-menu-item"><a href="#">팬 이야기</a></li>
+                            <li class="inner-menu-item"><a href="#">응원 이야기</a></li>
+                            <li class="inner-menu-item"><a href="#">야구 이야기</a></li>
+                            <li class="inner-menu-item"><a href="#">이글스 기록</a></li>
+                            <li class="inner-menu-item"><a href="#">구장 이야기</a></li>
+                            <li class="inner-menu-item"><a href="#">포토 갤러리</a></li>
                         </ul>
                     </li>
+
                 </ul>
             </div>
-            <div class="pull-light">
+
+            <div class="pull-right">
                 <div class="search-bar">
                     <form>
                         <input type="text" class="input-search">
@@ -226,65 +368,98 @@
                 </div>
             </div>
         </nav>
-        <!--본문-->
+
+        <!-- 본문 -->
         <div id="content">
-            <!--본문 좌측 영역-->
+
+            <!-- 본문 좌측 영역 -->
             <section id="main-section">
+
                 <article>
                     <div class="article-header">
-                        <h1 class="article-title">HTML5 개요와 활용</h1>
+                        <h1 class="article-title">
+                            한화이글스, 새로운 시즌을 향한 도전
+                        </h1>
                         <p class="article-date">2023년 05월 22일</p>
                     </div>
+
                     <div class="article-body">
                         <img src="https://thumb.wikimedia.org/wikipedia/ko/thumb/7/74/Hanwha_Eagles_2025.png/120px-Hanwha_Eagles_2025.png?utm_source=ko.wikipedia.org&utm_campaign=index&utm_content=thumbnail&_=20260329113629">
+
                         <br>
-                        <p>Lorem ipsum dolor sit amet.</p>
+                        <p>
+                            뜨거운 열정과 끊임없는 도전,
+                            한화이글스의 새로운 이야기가 시작됩니다.
+                        </p>
+
                         <br>
-                        <p>Proin ut fringilla sapien..</p>
+                        <p>
+                            팬들과 함께 만들어가는 특별한 순간들을 만나보세요.
+                        </p>
                     </div>
                 </article>
+
                 <article>
                     <div class="article-header">
-                        <h1 class="article-title">HTML5 응용과 실습</h1>
+                        <h1 class="article-title">
+                            우리가 함께하는 이글스의 순간
+                        </h1>
                         <p class="article-date">2023년 05월 24일</p>
                     </div>
+
                     <div class="article-body">
                         <img src="https://thumb.wikimedia.org/wikipedia/ko/thumb/7/74/Hanwha_Eagles_2025.png/120px-Hanwha_Eagles_2025.png?utm_source=ko.wikipedia.org&utm_campaign=index&utm_content=thumbnail&_=20260329113629">
+
                         <br>
                         <br>
-                        <p>Lorem ipsum dolor sit amet.</p>
+
+                        <p>
+                            승리의 순간에도, 아쉬운 순간에도
+                            언제나 함께하는 한화이글스 팬들.
+                        </p>
+
                         <br>
-                        <p>Proin ut fringilla sapien..</p>
+
+                        <p>
+                            앞으로도 계속될 우리들의 야구 이야기를 응원합니다.
+                        </p>
                     </div>
                 </article>
+
             </section>
-            <!--본문 우측 영역-->
+
+            <!-- 본문 우측 영역 -->
             <aside id="main-aside">
+
                 <div class="aside-list">
                     <h3>카테고리</h3>
                     <ul>
-                        <li><a href="#">데이터</a></li>
-                        <li><a href="#">데이터</a></li>
-                        <li><a href="#">데이터</a></li>
-                        <li><a href="#">데이터</a></li>
-                        <li><a href="#">데이터</a></li>
+                        <li><a href="#">한화이글스 소식</a></li>
+                        <li><a href="#">경기 이야기</a></li>
+                        <li><a href="#">선수 이야기</a></li>
+                        <li><a href="#">팬 이야기</a></li>
+                        <li><a href="#">야구 이야기</a></li>
                     </ul>
                 </div>
+
                 <div class="aside-list">
                     <h3>최근 글</h3>
                     <ul>
-                        <li><a href="#">데이터</a></li>
-                        <li><a href="#">데이터</a></li>
-                        <li><a href="#">데이터</a></li>
-                        <li><a href="#">데이터</a></li>
+                        <li><a href="#">새로운 시즌의 시작</a></li>
+                        <li><a href="#">이글스 경기 리뷰</a></li>
+                        <li><a href="#">선수들의 이야기</a></li>
+                        <li><a href="#">팬들과 함께하는 하루</a></li>
                     </ul>
                 </div>
+
             </aside>
         </div>
-        <!--푸터-->
+
+        <!-- 푸터 -->
         <footer id="main-footer">
-            <a href="#">ITCookBook HTML5 Programming</a>
+            <a href="#">HANWHA EAGLES · WE ARE THE ONE</a>
         </footer>
-    </div>    
+
+    </div>
 </body>
 </html>
