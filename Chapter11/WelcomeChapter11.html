@@ -1,0 +1,454 @@
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Chapter8</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 50px 20px;
+            background-color: #F6F3EA;
+            font-family: Arial, sans-serif;
+            color: #26352D;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background-color: #26352D;
+            color: #FFFDF5;
+            padding: 45px;
+            border: 3px solid #B28B36;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header small {
+            color: #B7CC9A;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin: 15px 0 10px;
+        }
+
+        .header p {
+            color: #E2E6D9;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .chapter-number {
+            position: absolute;
+            right: 35px;
+            bottom: -35px;
+            font-size: 150px;
+            font-weight: bold;
+            color: rgba(255,255,255,0.06);
+        }
+
+        /* Section */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 45px 5px 20px;
+        }
+
+        .section-title h2 {
+            font-size: 23px;
+            margin: 0;
+        }
+
+        .section-title span {
+            font-size: 12px;
+            color: #8A927F;
+            letter-spacing: 1px;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            display: block;
+            text-decoration: none;
+            color: #26352D;
+            background-color: #FFFDF8;
+            border: 1px solid #D9DCCF;
+            border-radius: 15px;
+            padding: 24px;
+            transition: 0.25s ease;
+        }
+
+        .card:hover {
+            background-color: #3F674F;
+            color: #FFFFFF;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(38,53,45,0.15);
+            border-color: #3F674F;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .number {
+            color: #B28B36;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .arrow {
+            font-size: 20px;
+            color: #B28B36;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin: 0 0 9px;
+            color: inherit;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #78816F;
+            margin: 0;
+        }
+
+        .card:hover p {
+            color: #E2E6D9;
+        }
+
+        .card:hover .arrow {
+            color: #FFFFFF;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 2px solid #D8D4C7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer p {
+            color: #8A927F;
+            font-size: 12px;
+        }
+
+        footer a {
+            color: #146B3A;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            color: #B28B36;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            .header {
+                padding: 30px 25px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .chapter-number {
+                font-size: 100px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <header class="header">
+        <small>WEB DESIGN PRACTICE</small>
+        <h1>🍛 Chapter 10</h1>
+        <p>DOM Basic</p>
+        <div class="chapter-number">10</div>
+    </header>
+
+    <!-- Section Title -->
+    <div class="section-title">
+        <h2>실습 기록</h2>
+        <span>MY LEARNING ARCHIVE</span>
+    </div>
+
+    <!-- Cards -->
+    <main class="card-grid">
+
+        <a href="./1jquery_basic.html" class="card">
+            <div class="card-top">
+                <span class="number">01 / RESPONSIVE</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>반응형 웹 - 메타태그 X</h3>
+            <p>1jquery_basic</p>
+        </a>
+
+        <a href="./2jquery_select.html" class="card">
+            <div class="card-top">
+                <span class="number">02 / META TAG</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>반응형 웹 - 메타태그 속성</h3>
+            <p>2jquery_select</p>
+        </a>
+
+        <a href="./3jqControl_attrGet.html" class="card">
+            <div class="card-top">
+                <span class="number">03 / META TAG</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>반응형 웹 - 메타태그 O</h3>
+            <p>3jqControl_attrGet</p>
+        </a>
+
+        <a href="./4jqControl_attrSetBasic.html" class="card">
+            <div class="card-top">
+                <span class="number">04 / MEDIA RULE</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>반응형 웹 - 모바일, 출력 배경색 변경</h3>
+            <p>4jqControl_attrSetBasic</p>
+        </a>
+
+        <a href="./5jqControl_attrSetObject.html" class="card">
+            <div class="card-top">
+                <span class="number">05 / MEDIA FEATURE</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>반응형 웹 - 기기 크기에 따른 배경색 변경</h3>
+            <p>5jqControl_attrSetObject</p>
+        </a>
+
+        <a href="./6jqControl_attrSetFunction.html" class="card">
+            <div class="card-top">
+                <span class="number">06 / ORIENTATION</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>반응형 웹 - 가로, 세로에 따른 배경색 변경</h3>
+            <p>6jqControl_attrSetFunction</p>
+        </a>
+
+        <a href="./7note_chain.html" class="card">
+            <div class="card-top">
+                <span class="number">07 / PATTERN A</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 A</h3>
+            <p>7note_chain</p>
+        </a>
+
+        <a href="./8jqControl_styleSetBasic.html" class="card">
+            <div class="card-top">
+                <span class="number">08 / PATTERN B</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 B</h3>
+            <p>8jqControl_styleSetBasic</p>
+        </a>
+
+        <a href="./9jqControl_styleSetObject.html" class="card">
+            <div class="card-top">
+                <span class="number">09 / PATTERN C</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 C</h3>
+            <p>9jqControl_styleSetObject</p>
+        </a>
+
+        <a href="./10jqControl_styleSetFunction.html" class="card">
+            <div class="card-top">
+                <span class="number">10 / PATTERN D</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 D</h3>
+            <p>10jqControl_styleSetFunction</p>
+        </a>
+
+        <a href="./11jqControl_textHtmlSet.html" class="card">
+            <div class="card-top">
+                <span class="number">11 / PATTERN C</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 C</h3>
+            <p>11jqControl_textHtmlSet</p>
+        </a>
+
+        <a href="./12jqControl_textHtmlGet.html" class="card">
+            <div class="card-top">
+                <span class="number">12 / PATTERN D</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 D</h3>
+            <p>12jqControl_textHtmlGet</p>
+        </a>
+
+        <a href="./13jqControl_classSet.html" class="card">
+            <div class="card-top">
+                <span class="number">13 / PATTERN C</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 C</h3>
+            <p>13jqControl_classSet</p>
+        </a>
+
+        <a href="./14jqEvent_click.html" class="card">
+            <div class="card-top">
+                <span class="number">14 / PATTERN D</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 D</h3>
+            <p>14jqEvent_click</p>
+        </a>
+
+        <a href="./15jqEvent_hover.html" class="card">
+            <div class="card-top">
+                <span class="number">15 / PATTERN C</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 C</h3>
+            <p>15jqEvent_hover</p>
+        </a>
+
+        <a href="./16jqEvent_on.html" class="card">
+            <div class="card-top">
+                <span class="number">16 / PATTERN D</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 D</h3>
+            <p>16jqEvent_on</p>
+        </a>
+
+        <a href="./17jqEvent_withObject.html" class="card">
+            <div class="card-top">
+                <span class="number">17 / PATTERN C</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 C</h3>
+            <p>17jqEvent_withObject</p>
+        </a>
+
+        <a href="./18jqEvent_preventDefault.html"class=card>
+            <div class="card-top">
+                <span class="number">18 / PATTERN D</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 D</h3>
+            <p>18jqEvent_preventDefault</p>
+        </a>
+
+        <a href="./19note_validate.html" class=card>
+            <div class="card-top">
+                <span class="number">19 / PATTERN D</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 D</h3>
+            <p>19note_validate</p>
+        </a>
+
+        <a href="./20jqAnimate_fade.html" class="card">
+            <div class="card-top">
+                <span class="number">20 / PATTERN C</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 C</h3>
+            <p>20jqAnimate_fade</p>
+        </a>
+
+        <a href="./21jqAnimate_animate.html"class=card>
+            <div class="card-top">
+                <span class="number">21 / PATTERN D</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 D</h3>
+            <p>21jqAnimate_animate</p>
+        </a>
+
+        <a href="./22note_animateWithChain.html" class=card>
+            <div class="card-top">
+                <span class="number">22 / PATTERN D</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 D</h3>
+            <p>22note_animateWithChain</p>
+        </a>
+
+        <a href="./23note_animateWithRelative.html"class=card>
+            <div class="card-top">
+                <span class="number">23 / PATTERN D</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 D</h3>
+            <p>23note_animateWithRelative</p>
+        </a>
+
+        <a href="./24jqAnimate_stop.html" class=card>
+            <div class="card-top">
+                <span class="number">24 / PATTERN D</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>패턴 메뉴 D</h3>
+            <p>24jqAnimate_stop</p>
+        </a>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© MY WEB DESIGN STUDY ARCHIVE</p>
+        <a href="../index.html">← Back to Main</a>
+    </footer>
+
+</div>
+
+</body>
+</html>

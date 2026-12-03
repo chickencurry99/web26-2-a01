@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Basic</title>
+
+    <style>
+        body {
+            background-color: #E3E5DF;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #E3E5DF;
+            border: 1px solid #CFD3CB;
+            border-radius: 8px;
+            color: #70756D;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #50564E;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #70756D;
+        }
+
+        #description h3 b {
+            color: #555B52;
+        }
+
+        /* 구분선 */
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #B9BFB5;
+            margin: 0 auto;
+        }
+    </style>
+
+    <script>
+       //변수를 선언합니다.
+       let i = 1;
+       let array = [0,'가', '나', '다'];
+
+       // 반복을 수행합니다 i가 배열 원소 개수인 3보다 작을 때 반복합니다.
+       while(i, array.length,i<=3){
+        //출력합니다
+        alert(i+'번째 출력 : ' + array[i]);
+        
+        //탈출하려고 변수를 더합니다
+        i++;
+       }
+    </script>
+</head>
+<body>
+    <div id ="description">
+        <h2>while반복문</h2><hr>
+        <ul>
+            <li>불 표현식이 참이면 중괄호 안 문장을 계속 실행</li>
+            <li>조건을 거짓으로 만드는 문장이 없으면 무한 반복</li>
+        </ul>
+
+        <hr>
+        <h3>3. 조건문과 반복문</h3>
+        <h5>    1_조건문</h5>
+        <h5>    2_반복문</h5>
+    </div>
+</body>
+</html>

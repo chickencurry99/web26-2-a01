@@ -6,6 +6,11 @@
 
     <title>9ellipsis</title>
      <style>
+
+        body {
+            background-color: #E7E8E8;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
         h1,p{
             width: 300px;
         }
@@ -14,22 +19,75 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+
+
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F5;
+            border: 1px solid #D5D8D8;
+            border-radius: 8px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #555;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #777;
+        }
+
+        #description h3 b {
+            color: #666;
+        }
+
+        /*구분선 */
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #bbbfc3;
+            margin: 0 auto;
+        }
+
+        h4{ color : #29465B;}
+        .item{
+            display: inline-block;
+            margin: 12px 0;
+            padding: 5px 6px;
+            text-align: center;
+            background-color: #F4F5F5;
+            border: 1px solid #D5D8D8;
+            border-radius: 8px;
+
+        }
+        .item h4 {
+            margin: 0;
+        }
     </style>
     
 </head>
 
 <body>
-    <br>
-    <h2>ch7_3글자 생략</h2>
-    <h3>ch7_3글자 생략...너비를 넘어가는 글자 생략</h3>
+    <div id="description">
+        <h2>ch7_3글자 생략</h2>
+        <h3>ch7_3글자 생략...너비를 넘어가는 글자 생략</h3>
+    </div>
     <hr>
-    <h2> [ellipsis class 있는 버전] </h2>
+    <div class="item"><h4> [ellipsis class 있는 버전] </h4></div>
     <h1 class="ellipsis">Lorem ipsum dolor sit amet, consectetur adipiscing elit. </h1>
     <p class="ellipsis">Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
     <br>
     <br>
-    <br>
-    <h2> [ellipsis class 없는 버전] </h2>
+    <div class="item"><h4> [ellipsis class 없는 버전] </h4></div>
     <h1>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </h1>
     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
     <br>

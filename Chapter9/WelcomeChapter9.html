@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Chapter9</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 50px 20px;
+            background-color: #F6F3EA;
+            font-family: Arial, sans-serif;
+            color: #26352D;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background-color: #26352D;
+            color: #FFFDF5;
+            padding: 45px;
+            border: 3px solid #B28B36;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header small {
+            color: #B7CC9A;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin: 15px 0 10px;
+        }
+
+        .header p {
+            color: #E2E6D9;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .chapter-number {
+            position: absolute;
+            right: 35px;
+            bottom: -35px;
+            font-size: 150px;
+            font-weight: bold;
+            color: rgba(255,255,255,0.06);
+        }
+
+        /* Section */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 45px 5px 20px;
+        }
+
+        .section-title h2 {
+            font-size: 23px;
+            margin: 0;
+        }
+
+        .section-title span {
+            font-size: 12px;
+            color: #8A927F;
+            letter-spacing: 1px;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            display: block;
+            text-decoration: none;
+            color: #26352D;
+            background-color: #FFFDF8;
+            border: 1px solid #D9DCCF;
+            border-radius: 15px;
+            padding: 24px;
+            transition: 0.25s ease;
+        }
+
+        .card:hover {
+            background-color: #3F674F;
+            color: #FFFFFF;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(38,53,45,0.15);
+            border-color: #3F674F;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .number {
+            color: #B28B36;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .arrow {
+            font-size: 20px;
+            color: #B28B36;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin: 0 0 9px;
+            color: inherit;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #78816F;
+            margin: 0;
+        }
+
+        .card:hover p {
+            color: #E2E6D9;
+        }
+
+        .card:hover .arrow {
+            color: #FFFFFF;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 2px solid #D8D4C7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer p {
+            color: #8A927F;
+            font-size: 12px;
+        }
+
+        footer a {
+            color: #146B3A;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            color: #B28B36;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            .header {
+                padding: 30px 25px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .chapter-number {
+                font-size: 100px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <header class="header">
+        <small>WEB DESIGN PRACTICE</small>
+        <h1>🍛 Chapter 09</h1>
+        <p>Js basic</p>
+        <div class="chapter-number">09</div>
+    </header>
+
+    <!-- Section Title -->
+    <div class="section-title">
+        <h2>실습 기록</h2>
+        <span>MY LEARNING ARCHIVE</span>
+    </div>
+
+    <!-- Cards -->
+    <main class="card-grid">
+
+        <a href="./1output_alert.html" class="card">
+            <div class="card-top">
+                <span class="number">01 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>JS 메시지 출력</h3>
+            <p>1output_alert</p>
+        </a>
+
+        <a href="./3variable_use.html" class="card">
+            <div class="card-top">
+                <span class="number">02 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>변수 선언 및 출력</h3>
+            <p>3variable_use</p>
+        </a>
+
+        <a href="./4output_alert.html" class="card">
+            <div class="card-top">
+                <span class="number">03 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>조건문 - 참/거짓 판별</h3>
+            <p>4output_alert</p>
+        </a>
+
+        <a href="./5condition_getDate.html" class="card">
+            <div class="card-top">
+                <span class="number">04 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>날짜 가져오기</h3>
+            <p>5condition_getDate</p>
+        </a>
+
+        <a href="./6condition_date.html" class="card">
+            <div class="card-top">
+                <span class="number">05 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>오전/오후 구분</h3>
+            <p>6condition_date</p>
+        </a>
+
+        <a href="./7condition_else.html" class="card">
+            <div class="card-top">
+                <span class="number">06 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>오전/오후 구분(if-else)</h3>
+            <p>7condition_else</p>
+        </a>
+
+        <a href="./8condition_duplication.html" class="card">
+            <div class="card-top">
+                <span class="number">07 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>중첩 조건문으로 하루일정 표현</h3>
+            <p>8condition_duplication</p>
+        </a>
+
+        <a href="./9condition_ifelseif.html" class="card">
+            <div class="card-top">
+                <span class="number">08 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>if-else로 하로일정 표현</h3>
+            <p>9condition_ifelseif</p>
+        </a>
+
+        <a href="./10note_logic.html" class="card">
+            <div class="card-top">
+                <span class="number">09 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>계절 판별</h3>
+            <p>10note_logic</p>
+        </a>
+
+        <a href="./11array_basic.html" class="card">
+            <div class="card-top">
+                <span class="number">10 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>배열</h3>
+            <p>11array_basic</p>
+        </a>
+
+        <a href="./12array_index.html" class="card">
+            <div class="card-top">
+                <span class="number">11 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>배열생성과 요소접근</h3>
+            <p>12array_index</p>
+        </a>
+
+        <a href="./13note_arrayLength.html" class="card">
+            <div class="card-top">
+                <span class="number">12 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>배열요소 개수</h3>
+            <p>13note_arrayLength</p>
+        </a>
+
+        <a href="./14loop_while.html" class="card">
+            <div class="card-top">
+                <span class="number">13 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>while 반복문</h3>
+            <p>14loop_while</p>
+        </a>
+
+        <a href="./15loop_for.html" class="card">
+            <div class="card-top">
+                <span class="number">14 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>for 반복문</h3>
+            <p>15loop_for</p>
+        </a>
+
+        <a href="./16note_changeConditionFromOuterSpace.html" class="card">
+            <div class="card-top">
+                <span class="number">15 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>1초 지날때마다 세기 반복</h3>
+            <p>16note_changeConditionFromOuterSpace</p>
+        </a>
+                
+        <a href="./17loop_forSum.html" class="card">
+            <div class="card-top">
+                <span class="number">16 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>0~100까지 합 계산</h3>
+            <p>17loop_forSum</p>
+        </a>
+
+        <a href="./18function_noname.html" class="card">
+            <div class="card-top">
+                <span class="number">17 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>익명함수 선언</h3>
+            <p>18function_noname</p>
+        </a>
+
+        <a href="./19function_name.html" class="card">
+            <div class="card-top">
+                <span class="number">18 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>선언적함수 선언</h3>
+            <p>19function_name</p>
+        </a>
+
+        <a href="./20function_priorityBetweenNoname.html class=" class="card">
+            <div class="card-top">
+                <span class="number">19 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>실행 우선순위 1</h3>
+            <p>20function_priorityBetweenNoname</p>
+        </a>
+
+        <a href="./21function_priority.html" class="card">
+            <div class="card-top">
+                <span class="number">20 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>실행 우선순위 2</h3>
+            <p>21function_priority</p>
+        </a>
+
+        <a href="./22function_return.html" class="card">
+            <div class="card-top">
+                <span class="number">21 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>매개변수와 반환값 있는 함수</h3>
+            <p>22function_return</p>
+        </a>
+
+        <a href="./23function_callback.html" class="card">
+            <div class="card-top">
+                <span class="number">22 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>콜백 함수 1</h3>
+            <p>23function_callback</p>
+        </a>
+
+        <a href="./24function_nonamecallback.html" class="card">
+            <div class="card-top">
+                <span class="number">23 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>콜백 함수 2</h3>
+            <p>24function_nonamecallback</p>
+        </a>
+
+        <a href="./25object_create.html" class="card">
+            <div class="card-top">
+                <span class="number">24 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>객체 선언</h3>
+            <p>25object_create</p>
+        </a>
+
+        <a href="./26note_objectWithoutIdentifier.html" class="card">
+            <div class="card-top">
+                <span class="number">25 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>식별자 사용불가 키</h3>
+            <p>26note_objectWithoutIdentifier</p>
+        </a>
+
+        <a href="./27object_withForIn.html" class="card">
+            <div class="card-top">
+                <span class="number">26 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>객체의 개요</h3>
+            <p>27object_withForIn</p>
+        </a>
+
+        <a href="./28object_this.html" class="card">
+            <div class="card-top">
+                <span class="number">27 / Js basic</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>속성과 메서드</h3>
+            <p>28object_this</p>
+        </a>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© MY WEB DESIGN STUDY ARCHIVE</p>
+        <a href="../index.html">← Back to Main</a>
+    </footer>
+
+</div>
+
+</body>
+</html>
+

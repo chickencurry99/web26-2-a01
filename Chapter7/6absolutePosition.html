@@ -5,10 +5,20 @@
     
     <title>6absolutePosition</title>
      <style>
+
+        body {
+            background-color: #E7E8E8;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+        p{
+            color:#777;
+        }
         #container{
             width: 500px;
             height: 300px;
-            border: 3px solid black;
+            border: 3px solid #777;
+            border-radius:15px;
             overflow: hidden;
             position: relative;
         }
@@ -38,16 +48,57 @@
             background: yellow;
             left: 20px;
             bottom: 20px;
-
         }
+
+
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F5;
+            border: 1px solid #D5D8D8;
+            border-radius: 8px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #555;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #777;
+        }
+
+        #description h3 b {
+            color: #666;
+        }
+
+        /*구분선 */
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #bbbfc3;
+            margin: 0 auto;
+        }
+
+
 
     </style>
     
 </head>
 <body>
-    <h2>ch7_2 요소 배치...절대위치 사용, 중앙에 배치, 고정 위젯에 배치</h2>
-    <h3>ch7_2_1 절대위치 사용</h3>
-    <h4>반드시 기억~!...“자손의 position 속성에 absolute를 적용하려면 부모의 position 속성에 relative를 적용합니다</h4>
+    <div id="description">
+        <h2>ch7_2 요소 배치...절대위치 사용, 중앙에 배치, 고정 위젯에 배치</h2>
+        <h3>ch7_2_1 절대위치 사용</h3>
+        <h4>반드시 기억~!...“자손의 position 속성에 absolute를 적용하려면 부모의 position 속성에 relative를 적용합니다</h4>
+    </div>
 
     <hr>
 <h1>Dummy Text</h1>

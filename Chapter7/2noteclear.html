@@ -5,6 +5,11 @@
     
     <title>clear: both를 사용한 수평 정렬 레이아웃</title>
     <style>
+
+        body {
+            background-color: #E7E8E8;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
         div.container{
             clear: both;
         }
@@ -12,8 +17,49 @@
             float: left;
             margin: 0 3px;
             padding: 10px;
-            border: 1px solid black;
+            border: 1px solid #29465B;
+            color:#29465B;
         }
+
+        
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F5;
+            border: 1px solid #D5D8D8;
+            border-radius: 8px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #555;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #777;
+        }
+
+        #description h3 b {
+            color: #666;
+        }
+
+        /*구분선 */
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #bbbfc3;
+            margin: 0 auto;
+        }
+
+        .d1{color:#555;}
         
     </style>
 
@@ -21,20 +67,22 @@
 </head>
 <body>
     <body>
-    <h2>ch7_1정렬...수평, 중앙, One True정렬 레이아웃</h2>
-    <h3>ch7_1_1수평 정렬 레이아웃</h3>
-    <hr>
+        <div id ="description">
+            <h2>ch7_1정렬...수평, 중앙, One True정렬 레이아웃</h2>
+            <h3>ch7_1_1수평 정렬 레이아웃</h3>
+        </div>
+        <hr>
 
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat voluptatibus error rem laborum necessitatibus amet ipsam magnam quia maxime voluptates? Laborum aperiam recusandae praesentium sequi voluptate magni, ipsum cum possimus.</p>
-    <div class="container">
-        <div class="item">메뉴-1</div>
-        <div class="item">메뉴-2</div>
-        <div class="item">메뉴-3</div>
-        <div class="item">메뉴-4</div>
-    </div>
-    <div class="container"></div>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat voluptatibus error rem laborum necessitatibus amet ipsam magnam quia maxime voluptates? Laborum aperiam recusandae praesentium sequi voluptate magni, ipsum cum possimus.</p>
-    <p>overflow 이외에도 clear 속성 사용 가능</p>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat voluptatibus error rem laborum necessitatibus amet ipsam magnam quia maxime voluptates? Laborum aperiam recusandae praesentium sequi voluptate magni, ipsum cum possimus.</p>
+        <div class="container">
+            <div class="item">메뉴-1</div>
+            <div class="item">메뉴-2</div>
+            <div class="item">메뉴-3</div>
+            <div class="item">메뉴-4</div>
+        </div>
+        <div class="container"></div>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat voluptatibus error rem laborum necessitatibus amet ipsam magnam quia maxime voluptates? Laborum aperiam recusandae praesentium sequi voluptate magni, ipsum cum possimus.</p>
+        <p class="d1">-> overflow 이외에도 clear 속성 사용 가능</p>
 </body>
 
 </body>

@@ -7,21 +7,66 @@
     <title>8fixedBar</title>
     
     <style>
+
+        body {
+            background-color: #E7E8E8;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+        *{color:#62645D;}
         .container{
             margin-top: 50px;
             margin-left: 50px;
+            padding-top:10px;
         }
         .top_bar{
-            background: red;
+            background: #526F5D;
             position: fixed;
             left: 0; top: 0; right: 0;
             height: 50px;
         }
         .left_bar{
-            background: blue;
+            background: #496B85;
             position: fixed;
             left: 0; top: 50px; bottom: 0;
             width: 50px;
+        }
+
+        
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F5;
+            border: 1px solid #D5D8D8;
+            border-radius: 8px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #555;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #777;
+        }
+
+        #description h3 b {
+            color: #666;
+        }
+
+        /*구분선 */
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #bbbfc3;
+            margin: 0 auto;
         }
     </style>
    
@@ -40,14 +85,17 @@
     
     <hr>
     <div class="container">
-        <h2>ch7_2 요소 배치...절대위치 사용, 중앙에 배치, 고정 위젯에 배치</h2>
-        <h3>ch7_2_3 고정 위젯에 배치</h3>
-        <p>
-            1_position스타일 속성에 fixed를 적용하고 left 속성, top 속성, bottom속성에 값을 입력해 위치를 설정함. <br>
-            2_ Width속성과 height속성으로 크기를 설정함.<br>
-            ~> 스크롤을 내려도 바가 고정된 채로 따라옴. <br>
-        </p>
+        <div id="description">
+            <h2>ch7_2 요소 배치...절대위치 사용, 중앙에 배치, 고정 위젯에 배치</h2>
+            <h3>ch7_2_3 고정 위젯에 배치</h3>
+            <p>
+                1_position스타일 속성에 fixed를 적용하고 left 속성, top 속성, bottom속성에 값을 입력해 위치를 설정함. <br>
+                2_ Width속성과 height속성으로 크기를 설정함.<br>
+                ~> 스크롤을 내려도 바가 고정된 채로 따라옴. <br>
+            </p>
+        </div>
     </div>
+    <br>
     <hr>
 </body>
 

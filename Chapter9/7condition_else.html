@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Basic</title>
+    <style>
+        body {
+            background-color: #E3E5DF;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+        
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #E3E5DF;
+            border: 1px solid #CFD3CB;
+            border-radius: 8px;
+            color: #70756D;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #50564E;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #70756D;
+        }
+
+        #description h3 b {
+            color: #555B52;
+        }
+
+        /* 구분선 */
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #B9BFB5;
+            margin: 0 auto;
+        }
+    </style>
+
+    <script>
+        //Date객체를 선언합니다.
+        let date = new Date();
+        let hours = date.getHours();
+        
+        //조건문
+        if(hours < 12){
+            //표현식 "hours < 12"가 참이면 실행되는 문장
+            alert("오전입니다.");
+        }
+        else{
+            //표현식 "hours<12"가 거짓이면 실행되는 문장
+            alert("오후입니다.");
+        }            
+    </script>
+    
+    
+</head>
+<body>
+    <div id="description">
+        <h2>if else조건문으로 오전과 오후 구분하기</h2><hr>
+
+        <h3>3. 조건문과 반복문</h3>
+        <h5>    1_조건문</h5>
+        <h5>    2_반복문</h5>
+        <h5> 오전인지 오후인지 판별 if-else</h5>
+    </div>
+</body>
+</html>

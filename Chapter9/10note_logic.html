@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Basic</title>
+
+    <style>
+        body {
+            background-color: #E3E5DF;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #E3E5DF;
+            border: 1px solid #CFD3CB;
+            border-radius: 8px;
+            color: #70756D;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #50564E;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #70756D;
+        }
+
+        #description h3 b {
+            color: #555B52;
+        }
+
+        /* 구분선 */
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #B9BFB5;
+            margin: 0 auto;
+        }
+    </style>
+
+    <script>
+        //Date객체를 선언합니다:현재 시간 측정
+        let date = new Date();
+        let month = date.getMonth() + 1; //월은 0부터 시작하므로 1을 더합니다.
+
+        //조건문
+        if (3 <= month && month <= 5) {
+            alert("봄입니다.");
+        } else if (6 <= month && month <= 8) {
+            alert("여름입니다.");
+        } else if (9 <= month && month <= 11) {
+            alert("가을입니다.");
+        }else{
+            alert("겨울입니다.");
+        }
+    </script>
+    
+</head>
+
+<body>
+    <div id ="description">
+        <h2>const 키워드</h2><hr>
+        
+        <h3>3. 조건문과 반복문</h3>
+        <h5>    1_조건문 </h5>
+        <h5>    2_반복문 </h5>
+        <h5>    계절 판별 </h5>
+    </div>
+</body>
+
+</html>

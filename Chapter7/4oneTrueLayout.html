@@ -7,6 +7,9 @@
         body{
             width: 500px;
             margin: 10px auto;
+            background-color: #E7E8E8;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+            
         }
         #middle{overflow: hidden;}
         #left{
@@ -45,16 +48,57 @@
         }
 
         details[open] {
-            background-color: #f5f5f5;
+            background-color: #E7E8E8;
         }
         
+
+
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F5;
+            border: 1px solid #D5D8D8;
+            border-radius: 8px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #555;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #777;
+        }
+
+        #description h3 b {
+            color: #666;
+        }
+
+        /*구분선 */
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #bbbfc3;
+            margin: 0 auto;
+        }
         
     </style>
     
 </head>
 <body>
-    <h2>ch7_1정렬...수평, 중앙, One True정렬 레이아웃</h2>
-    <h3>ch7_1_3 One True 정렬 레이아웃</h3>
+
+    <div id="description">
+        <h2>ch7_1정렬...수평, 중앙, One True정렬 레이아웃</h2>
+        <h3>ch7_1_3 ㅌㅊ</h3>
+    </div>
     
     <!-- 행구성, 열구성은 요약해서 펼치면 보여줌-->
     <details>
@@ -78,10 +122,14 @@
         </p> 
     </details>
 
-    <h4>3. 레이아웃 구성하기</h4>
-    <p>1-부모 태그에 고정된 너비를 지정합니다.<br>
-        2-수평 정렬하는 부모 태그의 overflow속성에 hidden을 적용합니다.<br>
-        3-자손 태그에 적당한 너비를 입력하고 float속성을 적용합니다. <br> </p>
+
+    <div id="description">
+        <h4>3. 레이아웃 구성하기</h4>
+        <p>1-부모 태그에 고정된 너비를 지정합니다.<br>
+            2-수평 정렬하는 부모 태그의 overflow속성에 hidden을 적용합니다.<br>
+            3-자손 태그에 적당한 너비를 입력하고 float속성을 적용합니다. <br> 
+        </p>
+    </div>
 
     <hr>
 

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Basic</title>
+
+    <style>
+        body {
+            background-color: #E3E5DF;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #E3E5DF;
+            border: 1px solid #CFD3CB;
+            border-radius: 8px;
+            color: #70756D;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #50564E;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #70756D;
+        }
+
+        #description h3 b {
+            color: #555B52;
+        }
+
+        /* 구분선 */
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #B9BFB5;
+            margin: 0 auto;
+        }
+    </style>
+
+    <script>
+        //함수를 선언합니다.
+        함수 = function(){ alert('함수_A'); };
+        function 함수(){ alert('함수_B'); };    
+
+        //함수를 호출합니다
+        함수();
+    </script>
+</head>
+<body>
+
+    <div id ="description">
+        <h2><b>[선언적 함수와 익명함수를 함께 사용할 때]</b> 실행 우선순위: </h2>
+        <ul>
+            <li>- js는 모든 코드를 읽기 전에 선언적 함수를 먼저 읽음.</li>
+            <li>- 따라서 선언적 함수가 익명 함수 뒤에 있지만 먼저 읽기때문에, 나중에 읽은 익명함수를 실행함.</li>
+        </ul>
+        <hr>
+
+        <h3>4. 함수 </h3>
+        <h5>    1_선언과 호출, 실행 우선순위</h5>
+        <h6>    1.1_익명 함수 선언하기</h6>
+        <h6>    1.2_선언적 함수 선언하기</h6>
+        <h5>    2_매개변수와 반환 값</h5>
+        <h5>    3_콜백 함수</h5>
+        <h5>    함수 B가 함수 A로 덮여짐</h5>
+    </div>
+    
+</body>
+</html>
+

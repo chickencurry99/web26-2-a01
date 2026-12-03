@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Basic</title>
+
+    <style>
+        body {
+            background-color: #E3E5DF;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #E3E5DF;
+            border: 1px solid #CFD3CB;
+            border-radius: 8px;
+            color: #70756D;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #50564E;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #70756D;
+        }
+
+        #description h3 b {
+            color: #555B52;
+        }
+
+        /* 구분선 */
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #B9BFB5;
+            margin: 0 auto;
+        }
+    </style>
+
+    <script>
+        //변수를 선언합니다.
+        let array=[0,'가', '나', '다'];
+
+        //반복을 수행합니다.
+        for(let i=1; i<=3; i++){ //for(let i=0; i<array.length; i++){ 
+            //출력합니다.
+            alert(i+'번째 출력: ' + array[i]);
+        }
+    </script>
+</head>
+<body>
+    <div id ="description">
+        <h2>for반복문</h2><hr>
+        <ul>
+            <li>원하는 횟수만큼 반복하고 싶을 때 사용</li>
+            <li>for 반복문
+                <ol>
+                    <li>초기식을 비교합니다.</li>
+                    <li>조건식을 비교합니다. 조건이 거짓이면 반복문을 종료합니다.</li>
+                    <li>문장을 실행합니다.</li>
+                    <li>종결식을 실행합니다.</li>
+                    <li>5앞의 2단계로 이동합니다.</li>
+                </ol>
+            </li>
+        </ul>
+        <hr>
+
+        <h3>3. 조건문과 반복문</h3>
+        <h5>    1_조건문</h5>
+        <h5>    2_반복문</h5>
+    </div>
+
+</body>
+</html>

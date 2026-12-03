@@ -5,25 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Media Feature</title>
     <style>
-        /*크기 ~이상이면 폰, ~이상이면 테블릿*/
-        @media screen and(max-width:767px){
-            body{background-color : red;}
+    /* 스마트폰 */
+        @media screen and (max-width:767px) {
+            body{background-color: red;}
         }
-        /*폰*/
+        /* 태블릿pc */
+        @media screen and (min-width:768px) and (max-width:959px){
+            body{background-color: green;}
+        }
+        /* 데스크톱 */
+        @media screen and (min-width:960px) {
+            body{background-color: blue;}
+        }
+        body {
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
 
-        @media screen and(max-width:780px) and (max-width:959px){
-            body{background-color : green;}
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #E3E5DF;
+            border: 1px solid #CFD3CB;
+            border-radius: 8px;
+            color: #70756D;
+            font-size: 13px;
         }
-        /*태블릿pc 세로*/
+
+        #description h2 {
+            font-size: 15px;
+            color: #50564E;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #70756D;
+        }
+
+        #description h3 b {
+            color: #555B52;
+        }
+
+        /* 구분선 */
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #B9BFB5;
+            margin: 0 auto;
+        }
+
         
-        @media screen and(max-width:960px){
-            body{background-color : blue;}
-        }
-        /*데스크톱*/
     </style>
     
+
 </head>
 <body>
+    <div id="description">
+        <h2>ch8_1반응형 웹 소개</h2>
+        <h2>ch8_2반응형 웹을 위한 설정</h2>
+        <p>기기 크기에 따라 배경색상 바뀜<p>
+    </div>
     
     <h1>Lorem ipsum dolor sit amet</h1>
     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla viverra ex a augue porta, quis luctus eros sollicitudin. Nullam in turpis semper, lacinia justo a, facilisis lacus. Nunc odio nisi, lobortis sit amet diam et, vestibulum posuere risus. Donec viverra, risus a ultricies fringilla, lectus purus aliquet quam, sit amet commodo nisl mi vitae nunc. Nulla cursus non urna eu elementum. Integer at mi auctor mi suscipit dapibus nec non orci. Sed at libero non augue ultricies euismod a non erat. Nunc ipsum nulla, scelerisque id enim nec, lobortis ornare leo. Interdum et malesuada fames ac ante ipsum primis in faucibus. Cras suscipit egestas felis, vitae bibendum mi ullamcorper at. Integer scelerisque cursus nunc, ultricies tincidunt ante tempus ut. Nam id convallis justo. Donec sagittis, magna at laoreet blandit, dolor lectus rutrum augue, in accumsan velit orci vitae elit. Vestibulum diam lectus, convallis porttitor velit eget, dignissim ullamcorper felis.</p>
