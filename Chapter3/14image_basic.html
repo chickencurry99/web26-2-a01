@@ -4,16 +4,45 @@
     <meta charset="UTF-8">
 
     <title>이미지 불러오기</title>
+    <style>
+        body {
+            background-color: #D9DDC9;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        h1{
+            color:#527A55;
+        }
+        hr{
+            border: 0;
+            border-top: 2px solid #D2E3C8;
+            margin: 40px;
+        }
+
+        video {
+            width: 600px;
+            height: 250px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+    </style>
 </head>
 <body>
-    <h1> 저장된 이미지 </h1>
+    <br>
+    <br>
+    <br>
+    <h1> [저장된 이미지 띄우기] </h1>
     <img src="./src_ch3/Penguins.jpg" alt="펭귄" width="300">
-    <h1> 이미지 안 뜰시 alt로 알림 </h1>
-    <img src="Nothing" alt="그림 존재하지 않음, 펭귄" width="300">
-    <h1> 인터넷 이미지 </h1>
+    <h1> [이미지 안 뜰시 'alt'로 알리기] </h1>
+    <img src="Nothing" alt="그림이 존재하지 않음, 펭귄!" width="300">
+    <h1> [인터넷 이미지 띄위기] </h1>
     <img src="https://seoul.intercontinental.com/resources/1786352561959-1f354ea69c1e4e7087b1fc4cf197ad6f.png" alt="로고" width="300">
-    
-
+    <br>
+    <br>
+    <br>
+    <br>
+    <hr>
+    <br>
     <h2>15audio_basic</h2>
     <audio src="./src_ch3/Kalimba.mp3" controls="controls"></audio>
     <!--웹브라우저마다 지원하는 파일 확장자가 다른 문제에선-->

@@ -4,6 +4,15 @@
     <meta charset="UTF-8">    
     <title>4. 글자 속성</title>
     <style>
+
+        body {
+            background-color: #E7E8E8;
+  
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+        *{color:#62645D;}
+
         .a{
             font-size: 32px;
         }
@@ -33,21 +42,63 @@
         }
 
         
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F5;
+            border: 1px solid #D5D8D8;
+            border-radius: 8px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #555;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #777;
+        }
+
+        #description h3 b {
+            color: #666;
+        }
+
+        h3{
+            color:#608BA8;
+        }
+
+        /*구분선 */
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #bbbfc3;
+            margin: 0 auto;
+        }
     </style>
     
 </head>
 <body>
-    <h2>6.4.1 글자 크기와 글꼴(예제6-24 ~ 6-27)</h2>
-    <h3><b>. font-size: 글자 크기 지정</b></h3>
-    <h3><b>. font-family: 글꼴 지정</b></h3>
-    <h4>(a) 끝이 뾰족한 글자 Serif  (b) 끝이 네모진 글자 Sans-serif (c) 고정폭 글꼴 Mono space</h4>
-
-    <h3>. font-weight: 글자 두께 지정</h3>
-    <h3>. font-style: 글자 스타일 지정</h3>
-    <h3>. text-decoration: 텍스트 장식 지정</h3>
+    <div id="description">
+        <h2>6.4.1 글자 크기와 글꼴(예제6-24 ~ 6-27)</h2>
+        <h3><b>. font-size: 글자 크기 지정</b></h3>
+        <h3><b>. font-family: 글꼴 지정</b></h3>
+        <h4>(a) 끝이 뾰족한 글자 Serif  (b) 끝이 네모진 글자 Sans-serif (c) 고정폭 글꼴 Mono space</h4>
+        <br>
+        <h3>. font-weight: 글자 두께 지정</h3>
+        <h3>. font-style: 글자 스타일 지정</h3>
+        <h3>. text-decoration: 텍스트 장식 지정</h3>
+    </div>
     <hr>
     <br>
-    <h3>[예제6-24]1.글자크기 조정하기: HTML페이지에서 p태그의 기본 크기는 16px입니다. </h3>
+    <h3>[예제6-24] 1.글자크기 조정하기: HTML페이지에서 p태그의 기본 크기는 16px입니다. </h3>
     <h1>Lorem ipsum dolor sit amet</h1>
     <p class="a">Lorem ipsum</p>
     <p class="b">Lorem ipsum</p>

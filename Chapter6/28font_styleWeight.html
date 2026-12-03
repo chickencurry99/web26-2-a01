@@ -5,6 +5,12 @@
     <title>4. 글자 속성</title>
     <style>
 
+        body {
+            background-color: #E7E8E8;
+  
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
         .font_big{font-size: 2em;}
         .font_italic{font-style: italic;}
         .font_bold{font-weight: bold;}
@@ -13,7 +19,7 @@
         .button{
             width: 150px;
             height: 70px;
-            background-color: #FF6A00;
+            background-color:#6f90a0;
             border: 10px solid #FFFFFF;
             border-radius: 30px;
             box-shadow: 5px 5px 5px #A9A9A9A9;
@@ -26,31 +32,53 @@
         /* a태그의 링크의 밑줄 제거 */
         a{text-decoration: none;}
 
-        /* 참고 설명 영역 */
-        #description {
+        /* 참고 설명*/
+       #description {
             width: 70%;
             margin: 20px 0;
-            /*가운데 정렬: margin: 20px, auto*/
-            padding: 15px 25px;
-            background: rgba(240, 240, 240, 0.6);
-            border-radius: 10px;
+            padding: 15px 20px;
+            background-color: #F4F5F5;
+            border: 1px solid #D5D8D8;
+            border-radius: 8px;
             color: #777;
             font-size: 13px;
         }
 
         #description h2 {
             font-size: 15px;
-            color: #666;
-            margin: 12px 0;
+            color: #555;
+            margin: 5px 0 12px;
             padding: 0;
-            background: none;
-            box-shadow: none;
         }
 
         #description h3 {
             font-size: 13px;
             font-weight: normal;
-            margin: 5px 0;
+            margin: 6px 0;
+            color: #777;
+        }
+
+        #description h3 b {
+            color: #666;
+        }
+
+        h3{
+            color :#608BA8;
+            
+        }
+        
+        a {
+            color: #92bad3;
+            text-decoration: none;
+        }
+
+        /*구분선 */
+
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #bbbfc3;
+            margin: 0 auto;
         }
 
         
@@ -84,10 +112,11 @@
     <div class="button">
         <a href="#description" class="font_big font_italic font_bold font_center">Click</a>
     </div>
+    <br>
 
     
     <hr>
-    <h3>[예제6-30]text-align속성을 사용할 때 주의사항:span태그는 중앙이라는 개념이 없으므로 text-align 속성이 적용되지 않습니다.</h3> 
+    <h3>[예제6-30]text-align속성을 사용할 때 주의사항: span태그는 중앙이라는 개념이 없으므로 text-align 속성이 적용되지 않습니다.</h3> 
     <span class="font_center">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>
     <p class="font_center">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
 

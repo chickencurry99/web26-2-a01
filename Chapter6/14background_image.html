@@ -6,31 +6,136 @@
     <title>3.배경속성</title>
 
     <style>
+        body {
+            background-color: #E7E8E8;
+  
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F5;
+            border: 1px solid #D5D8D8;
+            border-radius: 8px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #555;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #777;
+        }
+
+        #description h3 b {
+            color: #666;
+        }
+
+        h2{    text-align: center; color : #6096B4;}
+
+    /* 링크 영역 */
+        .link-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* 링크 버튼 */
+        .link-container a {
+            display: block;
+            width: 320px;
+            padding: 13px 18px;
+            background-color: #FFFFFF;
+            color: #444;
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 8px;
+            border: 1px solid #D5DADA;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s ease;
+        }
+
+        /* 마우스 올렸을 때 */
+        .link-container a:hover {
+            background-color:#6096B4;
+            color: #FFFFFF;
+            border-color: #6096B4;
+            transform: translateX(5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+
+               /*구분선 */
+
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #bbbfc3;
+            margin: 0 auto;
+        }
+
 
     </style>
     
 </head>
 <body>
-    <h2>6.3.1 배경 이미지 삽입과 크기 지정(예제6-14 ~ 6-18)</h2>
-    <h3><b>. background-image: 배경 이미지 삽입</b></h3>
-    <h3><b>. background-size: 배경 이미지 크기 지정</b></h3>
-    <h3>. background-repeat: 배경 이미지 형태 지정</h3>
-    <h3>. background-attachment: 배경 이미지 부착 형태 지정</h3>
-    <h3>. background-position: 배경 이미지 위치 지정</h3>
-    <h3>. background: 한번에 모든 배경 속성 입력</h3>
-    <br>
+    
+    <div id="description">
+        <h2>6.3.1 배경 이미지 삽입과 크기 지정(예제6-14 ~ 6-18)</h2>
+        <h3><b>. background-image: 배경 이미지 삽입</b></h3>
+        <h3><b>. background-size: 배경 이미지 크기 지정</b></h3>
+        <h3>. background-repeat: 배경 이미지 형태 지정</h3>
+        <h3>. background-attachment: 배경 이미지 부착 형태 지정</h3>
+        <h3>. background-position: 배경 이미지 위치 지정</h3>
+        <h3>. background: 한번에 모든 배경 속성 입력</h3>
+        <br>
+    </div>
     <hr>
 
-    1. Background
-    2. BackgroundFront + BackgroundBack
-    3. Background Size
-    4. Background None Repeat
-    5. Background attachment scroll
-    6. Background attachment fixed
-    7. Background position bottom
-    8. Background position each
-    
-    
+    <h2> 각 배경 실습 </h2>
+
+    <div class="link-container">
+        <a href="./14background_image2.html">1. Background</a>
+
+        <a href="./14background_image3.html">
+            2. BackgroundFront + BackgroundBack
+        </a>
+
+        <a href="./14background_image4.html">3. Background Size</a>
+
+        <a href="./19background_repeatNone.html">
+            4. Background None Repeat
+        </a>
+
+        <a href="./20background_attachmentScroll.html">
+            5. Background Attachment Scroll
+        </a>
+
+        <a href="./21background_attachmentFixed.html">
+            6. Background Attachment Fixed
+        </a>
+
+        <a href="./22background_positionBottom.html">
+            7. Background Position Bottom
+        </a>
+
+        <a href="./23background_positionEach.html">
+            8. Background Position Each
+        </a>
+    </div>
+    <br>
+    <br>
+    <br>
     
 
 </body>

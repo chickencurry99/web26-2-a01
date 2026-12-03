@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>구조 선택자 실습(잘못된 버전)</title>
+    <style>        
+    
+        body {
+            background-color: #E5DFD1;
+            text-align: center;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+        *{color:#62645D;}
+
+        h2{
+            color:#B08968;
+        }
+
+        li>a{
+            color:#647C90;
+        }
+        
+        li>a:first-child {color : #A65D57};
+
+        
+    </style>
+</head>
+<body>
+
+    <ul>
+        <br>
+        <br>
+        <br>
+        <h2> 다음은 "li>a:first-child" 를 사용  </h2>
+        <br>
+        <li><a href="#">주의사항</a></li>
+        <li><a href="#">주의사항</a></li>
+        <li><a href="#">주의사항</a></li>
+        <li><a href="#">주의사항</a></li>
+        <li><a href="#">주의사항</a></li>
+        <br>
+        <!--li 자식이 각각 하나-->
+        위는 각 li 요소에서 first child에 적용하느라 각각의 li요소의 외동자녀들에게 적용됨
+        <br>
+        <br>
+        <br>
+        <br>
+        <li>
+            <a href="#">주의사항</a><br>
+            <a href="#">주의사항</a><br>
+            <a href="#">주의사항</a><br>
+            <a href="#">주의사항</a><br>
+            <a href="#">주의사항</a><br>
+        </li>
+        <!-- li 자식 중 첫번째만 변함-->
+        이 경우는 li로 묶어놓은 하위 요소들 중 첫번째 자식에게만 적용함
+    </ul>
+    
+</body>
+</html>

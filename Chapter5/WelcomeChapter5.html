@@ -1,105 +1,305 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>Welcome to Chapter2</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Chapter5</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
+            margin: 0;
+            padding: 50px 20px;
             background-color: #F6F3EA;
-            text-align: center;
             font-family: Arial, sans-serif;
+            color: #26352D;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background-color: #26352D;
+            color: #FFFDF5;
+            padding: 45px;
+            border: 3px solid #B28B36;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header small {
+            color: #B7CC9A;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
         }
 
         h1 {
-            color: #FFFDF5;
-            background-color: #26352D;
-            padding: 20px;
-            border: 5px solid #B28B36;
-            border-radius: 15px;
-            margin: 30px;
+            font-size: 48px;
+            margin: 15px 0 10px;
         }
 
-        h2 {
-            color: #26352D;
-            background-color: #FFFFFF;
-            border: 3px solid #3F674F;
-            border-radius: 15px;
-            padding: 15px;
-            margin: 10px auto 30px;
-            width: 350px;
+        .header p {
+            color: #E2E6D9;
+            margin: 0;
+            font-size: 15px;
         }
 
-        p {
-            color: #52604D;
-            font-size: 17px;
+        .chapter-number {
+            position: absolute;
+            right: 35px;
+            bottom: -35px;
+            font-size: 150px;
+            font-weight: bold;
+            color: rgba(255,255,255,0.06);
         }
 
-        a {
-            color: #146B3A;
+        /* Section */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 45px 5px 20px;
+        }
+
+        .section-title h2 {
+            font-size: 23px;
+            margin: 0;
+        }
+
+        .section-title span {
+            font-size: 12px;
+            color: #8A927F;
+            letter-spacing: 1px;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            display: block;
             text-decoration: none;
+            color: #26352D;
+            background-color: #FFFDF8;
+            border: 1px solid #D9DCCF;
+            border-radius: 15px;
+            padding: 24px;
+            transition: 0.25s ease;
         }
-        /* 마우스를 올렸을 때 */
-        a h2:hover {
+
+        .card:hover {
             background-color: #3F674F;
             color: #FFFFFF;
-            border-color: #3F674F;
-
             transform: translateY(-5px);
-
-            box-shadow: 0 8px 18px rgba(38, 53, 45, 0.18);
+            box-shadow: 0 10px 25px rgba(38,53,45,0.15);
+            border-color: #3F674F;
         }
 
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
 
-        hr {
-            border: 0;
+        .number {
+            color: #B28B36;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .arrow {
+            font-size: 20px;
+            color: #B28B36;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin: 0 0 9px;
+            color: inherit;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #78816F;
+            margin: 0;
+        }
+
+        .card:hover p {
+            color: #E2E6D9;
+        }
+
+        .card:hover .arrow {
+            color: #FFFFFF;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            padding-top: 25px;
             border-top: 2px solid #B7CC9A;
-            margin: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        h3 {
+        footer p {
+            color: #8A927F;
+            font-size: 12px;
+        }
+
+        footer a {
             color: #146B3A;
-            margin-bottom: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            color: #B28B36;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            .header {
+                padding: 30px 25px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .chapter-number {
+                font-size: 100px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 10px;
+            }
         }
     </style>
-
 </head>
 
 <body>
 
-    <h1>🍛 Chapter3 🍛</h1>
+<div class="container">
 
-    <p>실습 기록</p>
+    <header class="header">
+        <small>WEB DESIGN PRACTICE</small>
+        <h1>🍛 Chapter 05</h1>
+        <p>CSS Selectors & Units</p>
+        <div class="chapter-number">05</div>
+    </header>
 
-    <hr>
+    <div class="section-title">
+        <h2>실습 기록</h2>
+        <span>MY LEARNING ARCHIVE</span>
+    </div>
 
-    <h3>01</h3>
-    <p>선택자 id 태그</p>
-    <a href="1selector_tagidclass.html"><h2>▶ 1selector_tagidclass</h2></a>
+    <main class="card-grid">
 
-    <h3>02</h3>
-    <p>속성 선택자</p>
-    <a href="9attribute_basic.html"><h2>▶ 9attribute_basic</h2></a>
+        <a href="1selector_tagidclass.html" class="card">
+            <div class="card-top">
+                <span class="number">01 / SELECTOR</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>태그, ID, Class 선택자</h3>
+            <p>1selector_tagidclass.html</p>
+        </a>
 
-    <h3>03</h3>
-    <p>자손 선택자</p>
-    <a href="13desc_tableWithChildren.html"><h2>▶ 13desc_tableWithChildren</h2></a>
+        <a href="9attribute_basic.html" class="card">
+            <div class="card-top">
+                <span class="number">02 / ATTRIBUTE</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>속성 선택자</h3>
+            <p>9attribute_basic.html</p>
+        </a>
 
-    <h3>04</h3>
-    <p>반응 선택자</p>
-    <a href="14etc_action.html"><h2>▶ 14etc_action</h2></a>
+        <a href="13desc_tableWithChildren.html" class="card">
+            <div class="card-top">
+                <span class="number">03 / CHILDREN</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>자손 선택자</h3>
+            <p>13desc_tableWithChildren.html</p>
+        </a>
 
-    <h3>05</h3>
-    <p>구조 선택자</p>
-    <a href="16etc_structure.html"><h2>▶ 16etc_structure</h2></a>
+        <a href="14etc_action.html" class="card">
+            <div class="card-top">
+                <span class="number">04 / ACTION</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>반응 선택자</h3>
+            <p>14etc_action.html</p>
+        </a>
 
-    <h3>06</h3>
-    <p>후손 선택자</p>
-    <a href="desc_descendants.html"><h2>▶ desc_descendants</h2></a>
+        <a href="16etc_structure.html" class="card">
+            <div class="card-top">
+                <span class="number">05 / STRUCTURE</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>구조 선택자</h3>
+            <p>16etc_structure.html</p>
+        </a>
 
-    <hr>
+        <a href="17etc_structurFalse.html" class="card">
+            <div class="card-top">
+                <span class="number">06 / STRUCTURE</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>구조 선택자 주의사항</h3>
+            <p>17etc_structurFalse.html</p>
+        </a>
 
-    <a href="../index.html">← Back to Main</a>
+        <a href="19CSSunitbasic.html" class="card">
+            <div class="card-top">
+                <span class="number">07 / CSS UNITS</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>선택자와 단위</h3>
+            <p>19CSSunitbasic.html</p>
+        </a>
+
+        <a href="desc_descendants.html" class="card">
+            <div class="card-top">
+                <span class="number">08 / DESCENDANTS</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>후손 선택자</h3>
+            <p>desc_descendants.html</p>
+        </a>
+
+    </main>
+
+    <footer>
+        <p>© MY WEB DESIGN STUDY ARCHIVE</p>
+        <a href="../index.html">← Back to Main</a>
+    </footer>
+
+</div>
 
 </body>
 </html>

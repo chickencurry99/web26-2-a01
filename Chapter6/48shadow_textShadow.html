@@ -4,20 +4,93 @@
     <meta charset="UTF-8">
     
     <title>7.그림자와 그레이디언트 속성</title>
+    <style>
+
+        body {
+            background-color: #E7E8E8;
+  
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+        h1 {
+            text-shadow: 5px 5px 5px #527D9B;
+            box-shadow: 10px 10px 10px #527D9B;
+            border: 3px solid #527D9B;
+        }
+
+        .box {
+            border: 3px solid #477F9E;
+
+            box-shadow:
+                10px 10px 10px #527D9B,
+                10px 10px 20px #82ADC9,
+                10px 10px 30px #B7D3E5;
+
+            text-shadow:
+                10px 10px 10px #365F7D,
+                10px 10px 20px #6096B4,
+                10px 10px 30px #A4C2D8;
+        }
+
+        /* 참고 설명*/
+       #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F5;
+            border: 1px solid #D5D8D8;
+            border-radius: 8px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #555;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #777;
+        }
+
+        #description h3 b {
+            color: #666;
+        }
+
+        /*구분선 */
+
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #bbbfc3;
+            margin: 0 auto;
+        }
+    </style>
    
 </head>
 <body>
-    <h2>7.7. 그림자와 그레이디언트 속성</h2>
-    <h3>1. text-shadow 속성</h3>
-    <h3>2. box-shadow 속성</h3>
 
-    <hr>
-    <p>이 문장은 그림자가 있습니다.</p>
-    <div class="box">
-        <h1>이 요소는 그림자가 있습니다.</h1>
+    <div id ="description">
+        <h2>7.7. 그림자와 그레이디언트 속성</h2>
+        <h3>1. text-shadow 속성</h3>
+        <h3>2. box-shadow 속성</h3>
     </div>
 
     <hr>
+    <br>
+    <p>이 문장은 그림자가 있습니다.</p>
+    <br>
+    <div class="box">
+        <h1>이 요소는 그림자가 있습니다.</h1>
+    </div>
+    <br>
+    <hr>
+    <br>
     <div class="gradient">
         <h1>CSS3 그레이디언트</h1>
     </div>

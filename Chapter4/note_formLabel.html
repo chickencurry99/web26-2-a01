@@ -1,33 +1,67 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <title>note_forLabel</title>
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <title>note_forLabel</title>
+        <style>
+            body {
+                background-color: #E5DFD1;
+                text-align: center;
+                font-family: '맑은 고딕', 돋움, sans-serif;
+            }
 
-<body>
-    <form>
-        <!--주석단축키 Ctrl + / -->
-        
-        <table>
-            <tr>
-                <td><label for="name">이름</label></td>
-                <td><input id="name" type="text"></td>
-            </tr>
-            <tr>
-                <td>성별</td>
-                <td>
-                    <!--라이도 버튼의 name속성으로 여러 대상 중 하나만 선택하는 형태를 구현-->
-                    <input id="man" type="radio" name="gender" value="m">
-                    <label for="man">남자</label>
-                    <input id="woman" type="radio" name="gender" value="w">
-                    <label for="woman">여자</label>
-                </td>
-            </tr>
             
-        </table>
-        <input type="submit" value="가입">
-    </form>
-    
-</body>
+
+            td{
+                color:#617A5A;
+            }
+
+            input[type="radio"] {
+            accent-color: #A99D83;
+            }
+                    /* 제출 버튼 */
+            input[type="submit"] {
+                background-color: #617A5A ;
+                color: #FFFDF5;
+                border: 1px solid #617A5A;
+                border-radius: 4px;
+            }
+            /* 제출 버튼 hover */
+            input[type="submit"]:hover {
+                background-color:#263A2E;
+                transform: translateY(-1px);
+            }
+            
+         </style>
+    </head>
+
+    <body>
+        <form>
+            <!--주석단축키 Ctrl + / -->
+            
+            <table>
+
+                <!--tr로 묶음 라벨이랑 input 박스랑-->
+                <tr>
+                    <td><label for="username">이름&nbsp;</label></td>
+                    <td><input id="username" type="text" name="username"></td>
+                </tr>
+                <tr>
+                    <td>성별</td>
+                    <td>
+                        <!--라이도 버튼의 name속성으로 여러 대상 중 하나만 선택하는 형태를 구현-->
+                        <input id="man" type="radio" name="gender" value="m">
+                        <label for="man">남자</label>
+                        <!--버튼 (라벨) 이런 형식임-->
+                        <input id="woman" type="radio" name="gender" value="w">
+                        <label for="woman">여자</label>
+                    </td>
+                </tr>
+                
+            </table>
+            <!--제출 버튼 생성-->
+            <input type="submit" value="가입">
+        </form>
+        
+    </body>
 </html>

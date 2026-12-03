@@ -5,20 +5,23 @@
     <title>CSS Selct Basic</title>
     <style>
 
-        *{color:darkgreen;}
-        /*전체 선택자*/
+        body {
+            background-color: #E5DFD1;
+            text-align: center;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
 
-       
-       h1{
-            color:blue;
+        *{color:#9A8B62;}
+        /*전체 선택자 : '*'로 태그하고 전체적으로 적용됨 */
+
+        #rint{
+            color :#617A5A;
         }
-        p{
-            color:brown;
-        }
+
         /*id css*/
         #header{
             width:800px; margin :0 auto;
-            background-color: bisque;
+            background-color: #617A5A;
         }
         #wrap{
             width:800px; margin :0 auto;
@@ -26,35 +29,58 @@
         }
         #aside{
             width:200px; float :left;
-            background-color:gold;
+            background-color:#4678A8;
         }
         #content{
             width:600px; float:left;
-            background-color: darkseagreen;
+            background-color: #A52F55;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #D0C8B9;
+            margin: 40px 0;
+
         }
 
-        #rint{
-            color :aqua;
+        ul{
+            background-color: #EAE3D6;
         }
 
         /*class css*/
         .select{
-            color:crimson;
-        }
-        .select2{
-            color:darkcyan;
+            color:#D94F4F;
         }
         /*class 분리*/
         .header{
-            background-color: blueviolet;
+            background-color: #62645D;
         }
         .item{
             color:aliceblue;
         }
         li.select{
-            color:chartreuse;
+            color:#315CFF;
+        }
+        li.select2{
+            color:#62645D;
+        }
+        li.select h2{
+            color:#3c5ccf;
         }
         /*특정 위치 안의 class 지정*/
+
+        h1{
+            color:#62645D;
+        }
+        p{
+            color:#617A5A;
+        }
+
+        #header h1,
+        #aside h1,
+        #content h1 {
+            color: #E5DFD1;
+        }
+    
     </style>
 </head>
 <body>
@@ -63,24 +89,31 @@
     <h2 id="rint">2. 태그 선택자</h2>
     <h2 id="rint">3. 아이디 선택자</h2>
     <h2 id="rint">4. id 속성을 중복 사용시</h2>
+    여러 요소에 같은 id 이렇게 쓰면 모두 적용이됨
+    <br>
     <hr>
-
     <h1 class="item header">동해물과 백두산이</h1>
     <!--class 뛰어쓰기로 class 나눌 수 있음-->
-
+    class="item header"인데 class 뛰어쓰기로 item, header로 분리가능
+    <hr>
     <!--select와 li 안의 select 분리 구별(같은 클래스 이름이여도 명확한 구별 가능)-->
-    <h2 class="select">나도 select class</h2>
+    <h2 class="select">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일반 select class</h2>
     <ul>
+        <li class="select"><h2>ul 속 select class</h2></li>
         <li class="select">사과</li>
         <li class="select2">바나나</li>
         <li class="select">오렌지</li>
         <li class="select2"> 감</li>
     </ul>
-
+    select 클래스와 ul속 select 클래스 차이(둘 다 select지만 구체적인 태그로 다른 css 적용가능)
+    <hr>
     <h1>제목 글자</h1>
     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut culpa nulla repellat autem eveniet,</p>
     <p>recusandae nihil itaque! Dolor ea enim quis consectetur doloremque adipisci omnis vero, quidem temporibus similique id?</p>
-    hi
+
+    <hr>
+    <br>
+  
 
     <div id="header">
         <h1>#header 태그</h1>
@@ -94,5 +127,7 @@
             <h1>#content 태그</h1>
         </div>
     </div>
+    <br>
+    <br>
 </body>
 </html>

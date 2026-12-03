@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -5,36 +6,126 @@
     <title>5. 위치 속성</title>
 
     <style>
-        .box{
+
+        body {
+            background-color: #E7E8E8;
+  
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+        /* 부모 상자 */
+        .wrap {
+            width: 400px;
+            height: 400px;
+            border: 10px solid #777;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        /* 자식 상자 */
+        .box {
             width: 100px;
             height: 100px;
             position: absolute;
         }
-        /* left속성과 top속성을 적용 */
-        /* z-index는 큰 값이 앞으로 나온다 작은 값이면 뒤로 나온다 */
-        .box:nth-child(1){background-color: red;}
-        .box:nth-child(2){background-color: green;}
-        .box:nth-child(3){background-color: blue;}
+
+        /* left, top, z-index 적용 */
+        .box:nth-child(1) {
+            background-color: red;
+            left: 10px;
+            top: 10px;
+            z-index: 100;
+        }
+
+        .box:nth-child(2) {
+            background-color: green;
+            left: 50px;
+            top: 50px;
+            z-index: 10;
+        }
+
+        .box:nth-child(3) {
+            background-color: blue;
+            left: 90px;
+            top: 90px;
+            z-index: 1;
+        }
+
+          /* 참고 설명*/
+       #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F5;
+            border: 1px solid #D5D8D8;
+            border-radius: 8px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #555;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #777;
+        }
+
+        #description h3 b {
+            color: #666;
+        }
+
+        /*구분선 */
+
+        hr {
+            border: none;
+            height: 1.5px;
+            background-color: #bbbfc3;
+            margin: 0 auto;
+        }
+        
+        h3{
+            color :#608BA8;
+            
+        }
+
     </style>
-    
 </head>
+
 <body>
-    <div class="box"></div>
-    <div class="box"></div>
-    <div class="box"></div>
-    <!--얘네를 올려야body 하위로 n번째로 셈 요소를-->
-    <h2>6.5.1 요소의 고정 위치 설정(예제6-34)</h2>
-    <h3> 1. position속성</h3>    
-    <h4>. position: absolute; - 요소를 절대 위치로 이동</h4>
-    <h4>. position: fixed; - 화면을 기준으로 절대 위치 좌표 설정</h4>
-    <h4>. position: relative; - 요소를 상대 위치로 이동</h4>
-    <h4>. position: static; - 요소를 정적 위치로 이동</h4>
-    <h3> 2. left속성과 top속성 적용하기(예제6-35)</h3>
-    <h3> 3. z-index속성 적용하기(예제6-36)</h3>
 
+    <div id="description">
+        <h2>6.5.1 요소의 고정 위치 설정(예제6-34)</h2>
+
+        <h3>1. position 속성</h3>
+        <h4>. position: absolute; - 요소를 절대 위치로 이동</h4>
+        <h4>. position: fixed; - 화면을 기준으로 절대 위치 좌표 설정</h4>
+        <h4>. position: relative; - 요소를 상대 위치로 이동</h4>
+        <h4>. position: static; - 요소를 정적 위치로 이동</h4>
+
+        <h3>2. left 속성과 top 속성 적용하기(예제6-35)</h3>
+        <h3>3. z-index 속성 적용하기(예제6-36)</h3>
+    </div>
+    <br>
     <hr>
-    
+    <br>
 
+    <h3>[예제6-34] absolute 키워드: 절대 위치로 요소 이동</h3>
+    <br>
+    <div class="wrap">
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+    </div>
+    <br>
+    <br>
+    <br>
 
 </body>
 </html>

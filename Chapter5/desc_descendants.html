@@ -5,21 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>후손 선택자와 자손 선택자</title>
     <style>
-        /* #header h1{
-            color:red;
+
+        body {
+            background-color: #E5DFD1;
+            text-align: center;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+        *{color:#62645D;}
+        /*#header h1{
+            color:#34495E;;
         }
         #section h1{
-            color:orange;
+            color:#9EADB9;;
         } */
         /* 여기서 ,뒤에 태그만있으면 header부분만 적용되는게아니고 전체가 적용된다 */
-        /* #header h1,h2{color:blueviolet;} */
-        /* #header h1, #header2{color:aqua;} */
+        /*#header h1,h2{color:#34495E;} 
+        #header h1, #header2{color:#9EADB9;} */
+        /*header 안에 h1이 두개라 두가지 다에게 적용됨 'Lorem ipsum dolor'와 'Navigation'*/
 
-        #header > h1{color:red;}
-        #section > h1{color:orange;}
+        #header > h1{color:#34495E;}
+        #section > h1{color:#9EADB9;}
+        /*딱 하위 특정 자손에게만 적용
+
+        h3{
+            color:#34495E;
+        }
+         hr {
+            border: 0;
+            border-top: 1px solid #D0C8B9;
+            margin: 70px 0;
+
+        }
+        
     </style>
 </head>
 <body>
+    <br>
+    <br>
+    <br>
     <h3>후손 선택자 : 특정한 태그의 후손을 선택 (선택자A/선택자B)</h3><hr>
     <div id="header">
         <h1 class="title">Lorem ipsum dolor</h1>

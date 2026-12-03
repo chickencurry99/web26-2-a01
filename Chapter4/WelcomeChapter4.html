@@ -1,106 +1,286 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome to Chapter4</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
+            margin: 0;
+            padding: 50px 20px;
             background-color: #F6F3EA;
-            text-align: center;
             font-family: Arial, sans-serif;
+            color: #26352D;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background-color: #26352D;
+            color: #FFFDF5;
+            padding: 45px;
+            border: 3px solid #B28B36;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header small {
+            color: #B7CC9A;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
         }
 
         h1 {
-            color: #FFFDF5;
-            background-color: #26352D;
-            padding: 20px;
-            border: 5px solid #B28B36;
-            border-radius: 15px;
-            margin: 30px;
+            font-size: 48px;
+            margin: 15px 0 10px;
         }
 
-        h2 {
-            color: #26352D;
-            background-color: #FFFFFF;
-            border: 3px solid #3F674F;
-            border-radius: 15px;
-            padding: 15px;
-            margin: 10px auto 30px;
-            width: 350px;
+        .header p {
+            color: #E2E6D9;
+            margin: 0;
+            font-size: 15px;
         }
 
-        p {
-            color: #52604D;
-            font-size: 17px;
+        .chapter-number {
+            position: absolute;
+            right: 35px;
+            bottom: -35px;
+            font-size: 150px;
+            font-weight: bold;
+            color: rgba(255,255,255,0.06);
         }
 
-        a {
-            color: #146B3A;
+        /* Section title */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 45px 5px 20px;
+        }
+
+        .section-title h2 {
+            font-size: 23px;
+            margin: 0;
+        }
+
+        .section-title span {
+            font-size: 12px;
+            color: #8A927F;
+            letter-spacing: 1px;
+        }
+
+        /* Card layout */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            display: block;
             text-decoration: none;
+            color: #26352D;
+            background-color: #FFFDF8;
+            border: 1px solid #D9DCCF;
+            border-radius: 15px;
+            padding: 24px;
+            transition: 0.25s ease;
         }
-        /* 마우스를 올렸을 때 */
-        a h2:hover {
+
+        .card:hover {
             background-color: #3F674F;
             color: #FFFFFF;
-            border-color: #3F674F;
-
             transform: translateY(-5px);
-
-            box-shadow: 0 8px 18px rgba(38, 53, 45, 0.18);
+            box-shadow: 0 10px 25px rgba(38,53,45,0.15);
+            border-color: #3F674F;
         }
 
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
 
-        hr {
-            border: 0;
+        .number {
+            color: #B28B36;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .arrow {
+            font-size: 20px;
+            color: #B28B36;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin: 0 0 9px;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #78816F;
+            margin: 0;
+        }
+
+        .card:hover p {
+            color: #E2E6D9;
+        }
+
+        .card:hover .arrow {
+            color: #FFFFFF;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            padding-top: 25px;
             border-top: 2px solid #B7CC9A;
-            margin: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        h3 {
+        footer p {
+            color: #8A927F;
+            font-size: 12px;
+        }
+
+        footer a {
             color: #146B3A;
-            margin-bottom: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            color: #B28B36;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            .header {
+                padding: 30px 25px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .chapter-number {
+                font-size: 100px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 10px;
+            }
         }
     </style>
-
 </head>
 
 <body>
 
-    <h1>🍛 Chapter3 🍛</h1>
+<div class="container">
 
-    <p>실습 기록</p>
+    <header class="header">
+        <small>WEB DESIGN PRACTICE</small>
+        <h1>🍛 Chapter 04</h1>
+        <p>HTML Forms & Semantic Layout</p>
+        <div class="chapter-number">04</div>
+    </header>
 
-    <hr>
+    <div class="section-title">
+        <h2>실습 기록</h2>
+        <span>MY LEARNING ARCHIVE</span>
+    </div>
 
-    <h3>01</h3>
-    <p>기본 입력 양식 태그</p>
-    <a href="1form_basic.html"><h2>▶ 1form_basic</h2></a>
+    <main class="card-grid">
 
-    <h3>02</h3>
-    <p>선택 가능한 입력</p>
-    <a href="4form_selectBasic.html"><h2>▶ 4form_selectBasic</h2></a>
+        <a href="1form_basic.html" class="card">
+            <div class="card-top">
+                <span class="number">01 / FORM</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>기본 입력 양식 태그</h3>
+            <p>1form_basic.html</p>
+        </a>
 
-    <h3>03</h3>
-    <p>라벨(고르기)</p>
-    <a href="note_formLabel.html"><h2>▶ note_forLabel</h2></a>
+        <a href="4form_selectBasic.html" class="card">
+            <div class="card-top">
+                <span class="number">02 / SELECT</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>선택 가능한 입력</h3>
+            <p>4form_selectBasic.html</p>
+        </a>
 
-    <h3>04</h3>
-    <p>textarea</p>
-    <a href="note_textarea.html"><h2>▶ note_textarea</h2></a>
+        <a href="note_formLabel.html" class="card">
+            <div class="card-top">
+                <span class="number">03 / LABEL</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>라벨 (고르기)</h3>
+            <p>note_formLabel.html</p>
+        </a>
 
+        <a href="note_textarea.html" class="card">
+            <div class="card-top">
+                <span class="number">04 / TEXTAREA</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>Textarea</h3>
+            <p>note_textarea.html</p>
+        </a>
 
-    <h3>05</h3>
-    <p>스페이스 블록, 인라인</p>
-    <a href="9space_block.html"><h2>▶ 9space_block</h2></a>
+        <a href="9space_block.html" class="card">
+            <div class="card-top">
+                <span class="number">05 / SPACE</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>블록과 인라인</h3>
+            <p>9space_block.html</p>
+        </a>
 
-    <h3>06</h3>
-    <p>시맨틱 태그</p>
-    <a href="12space_semanticless.html"><h2>▶ 12space_semanticless</h2></a>
+        <a href="12space_semanticless.html" class="card">
+            <div class="card-top">
+                <span class="number">06 / SEMANTIC</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>시맨틱 태그</h3>
+            <p>12space_semanticless.html</p>
+        </a>
 
-    <hr>
+    </main>
 
-    <a href="../index.html">← Back to Main</a>
+    <footer>
+        <p>© MY WEB DESIGN STUDY ARCHIVE</p>
+        <a href="../index.html">← Back to Main</a>
+    </footer>
+
+</div>
 
 </body>
 </html>

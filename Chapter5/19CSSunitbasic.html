@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta css</title>
+    <style>
+
+        body {
+            background-color: #E5DFD1;
+            text-align: center;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+        *{color:#62645D;}
+
+
+        /* % 1분단 */
+        p:nth-child(2){ color : #9EADB9;}
+        p:nth-child(3){ font-size: 100%; color : #647C90;}
+        p:nth-child(4){ font-size: 150%; color : #34495E;}
+        p:nth-child(5){ font-size: 200%; color : #243746;}
+        /* em 2분단 */
+        p:nth-child(7){ color : #9EADB9;}
+        p:nth-child(8){ font-size: 1.0em; color : #647C90;}
+        p:nth-child(9){ font-size: 1.5em; color : #34495E;}
+        p:nth-child(10){ font-size: 2.0em; color : #243746;}
+        /* px 3분단 */
+        p:nth-child(12){ color : #9EADB9;}
+        p:nth-child(13){ font-size: 16px; color : #647C90;}
+        p:nth-child(14){ font-size: 24px; color : #34495E;}
+        p:nth-child(15){ font-size: 32px; color : #243746;}
+
+        hr {
+            border: 0;
+            border-top: 1px solid #D0C8B9;
+            margin: 70px 0;
+
+        }
+
+
+        h1{ background-color: #B08968; color : #E5DFD1;}
+        h2{ background-color: #8B5E3C; color : #E5DFD1;}
+        h3{ background-color: #6F4E37; color : #E5DFD1;}
+        h4{
+            color : #4B3832;
+        }
+
+
+    </style>
+</head>
+<body>
+    <!-- nth 요소인데 h4태그도 n개로 세기 때문에 첫번째 p는 두번째가 됨 그래서 p에 스타일 적용할때 두번째부터 시작함-->
+    <h4>[ % 단위 ]</h4>
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+    <h4>[ em 단위 ]</h4>
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+    <h4>[ px 단위 ]</h4>
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+    <br>
+    <!-- 참고 : 순서 바꾼 이유는 nth-child()는 <p>만 세는게 아니라 같은 부모 아래의 모든 형제 요소를 세기 때문-->
+    <!-- p 위에 h4 태그인 제목(지금 아래있는)들을 썼었는데 그러면 nth에서 요소를 h4요소도 세서 p시작요소가 첫번쩨가 아니라 3번째가됨-->
+    <h4>19CSS3Unit_basic</h4>
+    <h4>20CSS3Unit_percent</h4>
+
+    <hr>
+
+    <h1>CH05. CSS기초 : 선택자와 단위</h1>
+    <h2>6.CSS3 단위</h2>
+    <h3>6.1 키워드 단위 : W3C에서 미리 정의한 단어</h3>
+    <h3>6.2 크기 단위</h3>
+    <h3>6.3 색상 단위</h3>
+    <hr>
+
+
+    
+</body>
+</html>

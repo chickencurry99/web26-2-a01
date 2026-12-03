@@ -1,91 +1,278 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome to Chapter2</title>
 
     <style>
-         body {
-            background-color: #F1F7E8;
-            text-align: center;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 50px 20px;
+            background-color: #F6F3EA;
             font-family: Arial, sans-serif;
+            color: #26352D;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background-color: #26352D;
+            color: #FFFDF5;
+            padding: 45px;
+            border: 3px solid #B28B36;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header small {
+            color: #B7CC9A;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
         }
 
         h1 {
-            color: ivory;
-            background-color: darkolivegreen;
-            padding: 20px;
-            border: 5px solid olive;
+            font-size: 48px;
+            margin: 15px 0 10px;
+        }
+
+        .header p {
+            color: #E2E6D9;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .chapter-number {
+            position: absolute;
+            right: 35px;
+            bottom: -35px;
+            font-size: 150px;
+            font-weight: bold;
+            color: rgba(255,255,255,0.06);
+        }
+
+        /* Section */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 45px 5px 20px;
+        }
+
+        .section-title h2 {
+            font-size: 23px;
+            margin: 0;
+        }
+
+        .section-title span {
+            font-size: 12px;
+            color: #8A927F;
+            letter-spacing: 1px;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            display: block;
+            text-decoration: none;
+            color: #26352D;
+            background-color: #FFFDF8;
+            border: 1px solid #D9DCCF;
             border-radius: 15px;
-            margin: 30px;
+            padding: 24px;
+            transition: 0.25s ease;
         }
 
-        h2 {
-            color: #146B3A;
-            background-color: white;
-            border: 3px solid #39A852;
-            border-radius: 15px;
-            padding: 15px;
-            margin: 10px auto 30px;
-            width: 350px;
+        .card:hover {
+            background-color: #3F674F;
+            color: #FFFFFF;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(38,53,45,0.15);
+            border-color: #3F674F;
         }
 
-        p {
-            color: #52604D;
-            font-size: 17px;
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
         }
 
-        a {
+        .number {
+            color: #B28B36;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .arrow {
+            font-size: 20px;
+            color: #B28B36;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin: 0 0 9px;
+            color: inherit;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #78816F;
+            margin: 0;
+        }
+
+        .card:hover p {
+            color: #E2E6D9;
+        }
+
+        .card:hover .arrow {
+            color: #FFFFFF;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 2px solid #D8D4C7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer p {
+            color: #8A927F;
+            font-size: 12px;
+        }
+
+        footer a {
             color: #146B3A;
             text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
         }
 
-
-        hr {
-            border: 0;
-            border-top: 2px solid #B7CC9A;
-            margin: 40px;
+        footer a:hover {
+            color: #B28B36;
         }
 
-        h3 {
-            color: #146B3A;
-            margin-bottom: 5px;
+        /* Mobile */
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            .header {
+                padding: 30px 25px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .chapter-number {
+                font-size: 100px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 10px;
+            }
         }
     </style>
-
 </head>
 
 <body>
 
-    <h1>🍛 Chapter2 🍛</h1>
+<div class="container">
 
-    <p>실습 기록</p>
+    <header class="header">
+        <small>WEB DESIGN PRACTICE</small>
+        <h1>🍛 Chapter 02</h1>
+        <p>HTML, CSS & JavaScript Basics</p>
+        <div class="chapter-number">02</div>
+    </header>
 
-    <hr>
+    <div class="section-title">
+        <h2>실습 기록</h2>
+        <span>MY LEARNING ARCHIVE</span>
+    </div>
 
-    <h3>01</h3>
-    <p>head 안에 style로 CSS 만드는 실습</p>
-    <a href="2HTMLPageWithStyle.html"><h2>▶ 2HTMLPageWithStyle</h2></a>
+    <main class="card-grid">
 
-    <h3>02</h3>
-    <p>CSS 파일을 링크로 연결하는 실습</p>
-    <a href="4HTMLPageWithStyleLink.html"><h2>▶ 4HTMLPageWithStyleLink</h2></a>
+        <a href="2HTMLPageWithStyle.html" class="card">
+            <div class="card-top">
+                <span class="number">01 / CSS</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>HTML 내부 CSS 작성</h3>
+            <p>2HTMLPageWithStyle.html</p>
+        </a>
 
-    <h3>03</h3>
-    <p>head 안에 script로 JS 만드는 실습</p>
-    <a href="5HTMLPageWithScript.html"><h2>▶ 5HTMLPageWithScript</h2></a>
+        <a href="4HTMLPageWithStyleLink.html" class="card">
+            <div class="card-top">
+                <span class="number">02 / CSS LINK</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>외부 CSS 파일 연결</h3>
+            <p>4HTMLPageWithStyleLink.html</p>
+        </a>
 
-    <h3>04</h3>
-    <p>JS 파일을 링크로 연결하는 실습</p>
-    <a href="6HTMLPageWithScriptLink.html"><h2>▶ 6HTMLPageWithScriptLink</h2></a>
+        <a href="5HTMLPageWithScript.html" class="card">
+            <div class="card-top">
+                <span class="number">03 / JAVASCRIPT</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>HTML 내부 JavaScript 작성</h3>
+            <p>5HTMLPageWithScript.html</p>
+        </a>
 
-    <h3>05</h3>
-    <p>JS로 alert 창 띄우는 실습</p>
-    <a href="7HTMLPageWithError.html"><h2>▶ 7HTMLPageWithError</h2></a>
+        <a href="6HTMLPageWithScriptLink.html" class="card">
+            <div class="card-top">
+                <span class="number">04 / JS LINK</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>외부 JavaScript 파일 연결</h3>
+            <p>6HTMLPageWithScriptLink.html</p>
+        </a>
 
-    <hr>
+        <a href="7HTMLPageWithError.html" class="card">
+            <div class="card-top">
+                <span class="number">05 / ALERT</span>
+                <span class="arrow">↗</span>
+            </div>
+            <h3>JavaScript Alert 창 띄우기</h3>
+            <p>7HTMLPageWithError.html</p>
+        </a>
 
-    <a href="../index.html">← Back to Main</a>
+    </main>
+
+    <footer>
+        <p>© MY WEB DESIGN STUDY ARCHIVE</p>
+        <a href="../index.html">← Back to Main</a>
+    </footer>
+
+</div>
 
 </body>
 </html>

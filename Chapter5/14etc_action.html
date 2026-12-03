@@ -5,14 +5,39 @@
     <title>반응선택자</title>
 
     <style>
-        h1:hover{color:aqua;}
-        h1:active{color:blue;} /*클릭시 변함*/
+
+        body {
+            background-color: #E5DFD1;
+            text-align: center;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+        h2{
+            color:#8D4B43;
+        }
+        h3{
+            color : #62645D;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #D0C8B9;
+            margin: 40px 0;
+
+        }
+
+        h1{
+            color: #62645D;
+        }
+
+        h1:hover{color:#8D4B43;}
+        h1:active{color:#722F37;} /*클릭시 변함*/
         /*input 태그 사용 적용 시 -> 배경색*/
         input:enabled{background-color: aliceblue;}
         /*input 태그 적용 안될 시 -> 배경색*/
-        input:disabled{background-color: blueviolet;}
+        input:disabled{background-color: #6D6875;}
         /*input 클릭시 focus 적용*/
-        input:focus{background-color: brown;}
+        input:focus{background-color: #E5DFD1;}
     </style>
 </head>
 <body>
@@ -23,9 +48,9 @@
     <h1>반응 선택자</h1>
     <hr>
 
-    <h2>사용 가능</h2>
+    <h3>사용 가능</h3>
     <input>
-    <h2>사용 불가능</h2>
+    <h3>사용 불가능</h3>
     <input disabled="disabled">
     
 </body>
