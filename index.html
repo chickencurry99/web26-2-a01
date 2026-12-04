@@ -1,12 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
-    <title>Chicken Curry</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chicken Curry - Practice Site</title>
 
     <style>
 
-        /*기본설정*/
+        /* =========================
+           기본 설정
+        ========================= */
 
         * {
             box-sizing: border-box;
@@ -14,14 +19,16 @@
 
         body {
             background-color: #F6F3EA;
-            color: #26352D;
+            color: #263A2E;
             text-align: center;
-            font-family: Arial, sans-serif;
+            font-family: '맑은 고딕', Arial, sans-serif;
             margin: 0;
         }
 
 
-        /* 배너 */
+        /* =========================
+           배너
+        ========================= */
 
         #banner {
             background-color: #263A2E;
@@ -34,19 +41,22 @@
             font-size: 30px;
             margin: 0;
             padding: 18px;
-            border: 2px solid #B7A35A;
+            border: 1px solid #C1A45B;
             border-radius: 14px;
+            letter-spacing: 1px;
         }
 
 
-        /* 헤더와 이미지*/
+        /* =========================
+           헤더와 이미지
+        ========================= */
 
         #header {
             padding: 70px 30px 80px;
         }
 
         #header h3 {
-            color: #315C45;
+            color: #426B53;
             font-size: 42px;
             margin: 0 0 40px;
             font-weight: 700;
@@ -63,10 +73,19 @@
             margin: 8px;
             border-radius: 18px;
             border: 3px solid #E3DDCC;
+            box-shadow: 0 8px 22px rgba(38, 58, 46, 0.10);
+            transition: all 0.3s ease;
+        }
+
+        #header img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(38, 58, 46, 0.16);
         }
 
 
-        /*구분선 */
+        /* =========================
+           구분선
+        ========================= */
 
         hr {
             border: none;
@@ -77,14 +96,16 @@
         }
 
 
-        /* weekly 부분 css*/
+        /* =========================
+           Weekly Practice
+        ========================= */
 
         #weekly {
             padding: 60px 30px 70px;
         }
 
         #weekly p {
-            color: #315C45;
+            color: #426B53;
             font-size: 24px;
             margin-bottom: 30px;
         }
@@ -97,11 +118,11 @@
             border: 1px solid #DDD8C9;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 8px 25px rgba(38, 58, 46, 0.08);
+            box-shadow: 0 8px 25px rgba(38, 58, 46, 0.07);
         }
 
         #weekly th {
-            background-color: #3F674F;
+            background-color: #426B53;
             color: #FFFFFF;
             padding: 14px 12px;
             font-size: 14px;
@@ -128,7 +149,9 @@
         }
 
 
-        /* prctice 부분 css */
+        /* =========================
+           Practice Section
+        ========================= */
 
         #practice {
             padding: 60px 30px 100px;
@@ -149,25 +172,20 @@
         }
 
 
-        /* chapter 버튼 css */
+        /* Chapter 버튼 */
 
         #practice h2 {
-            color: #315C45;
+            color: #426B53;
             font-size: 17px;
             font-weight: 600;
-
             background-color: #FFFFFF;
-
             width: 220px;
             padding: 15px 20px;
             margin: 12px auto;
-
-            border: 1px solid #D9D5C8;
+            border: 1px solid #DDD8C9;
             border-radius: 12px;
-
             box-shadow: 0 4px 12px rgba(38, 58, 46, 0.05);
-
-            transition: 0.2s;
+            transition: all 0.25s ease;
         }
 
         #practice a {
@@ -175,40 +193,36 @@
         }
 
         #practice a h2:hover {
-            background-color: #3F674F;
+            background-color: #426B53;
             color: #FFFFFF;
-            border-color: #3F674F;
-
-            transform: translateY(-3px);
-
+            border-color: #426B53;
+            transform: translateY(-4px);
             box-shadow: 0 8px 18px rgba(38, 58, 46, 0.15);
+        }
+
+        /* 아직 안 만든 Chapter */
+
+        #practice .not-ready {
+            color: #A7AAA5;
+            background-color: #F0EFE9;
+            border-color: #E4E1D7;
+            box-shadow: none;
         }
 
 
         /* =========================
-           아직 안 만든 Chapter
+           Assignment Section
         ========================= */
-
-        #practice h2:not(:has(+ a)) {
-            color: #A7AAA5;
-        }
-
-
-
-
-        /*-------------------------------------*/
-        /*과제 파트*/
-        
-        /* assignment */
 
         #assignment {
             padding: 60px 30px 100px;
-            background-color: #F0EDE3;
+            background-color: #EEECE2;
         }
 
         #assignment > p {
-            color: #B28B36;
+            color: #A9853F;
             font-size: 15px;
+            letter-spacing: 2px;
         }
 
         #assignment > h2 {
@@ -217,43 +231,109 @@
             margin-bottom: 35px;
         }
 
-        /* 카드 정렬 */
+
+        /* Assignment 카드 정렬 */
+
         .assignment-list {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 15px;
+            gap: 20px;
         }
 
         .assignment-card {
-            background-color: white;
+            background-color: #FFFFFF;
             width: 300px;
-            padding: 20px;
+            padding: 22px;
             margin: 0;
             border: 1px solid #DDD8C9;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(38, 58, 46, 0.08);
-            
+            border-radius: 14px;
+            box-shadow: 0 5px 16px rgba(38, 58, 46, 0.06);
+            transition: all 0.25s ease;
         }
 
+        .assignment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(38, 58, 46, 0.12);
+            border-color: #C1A45B;
+        }
 
+        .assignment-card a {
+            text-decoration: none;
+        }
 
         .assignment-card h3 {
-            color: #315C45;
+            color: #426B53;
             font-family: "Trebuchet MS", sans-serif;
+            transition: 0.2s;
+        }
+
+        .assignment-card a:hover h3 {
+            color: #A9853F;
         }
 
         .assignment-card p {
-            color: #56635B;
+            color: #647067;
         }
 
         .assignment-card span {
-            color: #B28B36;
+            color: #A9853F;
             font-size: 13px;
+            font-weight: 600;
         }
 
 
+        /* =========================
+           반응형 디자인
+        ========================= */
 
+        .table-wrap {
+            width: 95%;
+            margin: 0 auto;
+            overflow-x: auto;
+        }
+
+        @media (max-width: 768px) {
+
+            #banner h1 {
+                font-size: 21px;
+            }
+
+            #header {
+                padding: 45px 15px;
+            }
+
+            #header h3 {
+                font-size: 28px;
+            }
+
+            #header img {
+                width: 85%;
+                max-width: 300px;
+                height: 200px;
+            }
+
+            #weekly {
+                padding: 40px 10px;
+            }
+
+            #practice {
+                padding: 40px 15px 70px;
+            }
+
+            #assignment {
+                padding: 40px 15px 70px;
+            }
+
+            #assignment > h2 {
+                font-size: 24px;
+            }
+
+            .assignment-card {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
 
     </style>
 
@@ -263,7 +343,9 @@
 <body>
 
 
-    <!-- 배너 -->
+    <!-- =========================
+         배너
+    ========================= -->
 
     <div id="banner">
 
@@ -272,7 +354,9 @@
     </div>
 
 
-    <!-- 헤더 -->
+    <!-- =========================
+         헤더
+    ========================= -->
 
     <div id="header">
 
@@ -280,9 +364,9 @@
             <span>Chicken Curry</span>'s practice site
         </h3>
 
-        <img src="chickencurry1.png">
-        <img src="chickencurry1.png">
-        <img src="chickencurry1.png">
+        <img src="chickencurry1.png" alt="Chicken Curry 1">
+        <img src="chickencurry1.png" alt="Chicken Curry 2">
+        <img src="chickencurry1.png" alt="Chicken Curry 3">
 
     </div>
 
@@ -290,7 +374,9 @@
     <hr>
 
 
-    <!-- weekly -->
+    <!-- =========================
+         Weekly Practice
+    ========================= -->
 
     <div id="weekly">
 
@@ -298,45 +384,49 @@
             <b>[Weekly Practice]</b>
         </p>
 
-        <table border="1">
+        <div class="table-wrap">
 
-            <tr>
-                <th>Week 1</th>
-                <th>Week 2</th>
-                <th>Week 3</th>
-                <th>Week 4</th>
-                <th>Week 5</th>
-                <th>Week 6</th>
-                <th>Week 7</th>
-                <th>Week 8</th>
-                <th>Week 9</th>
-                <th>Week 10</th>
-                <th>Week 11</th>
-                <th>Week 12</th>
-                <th>Week 13</th>
-                <th>Week 14</th>
-                <th>Week 15</th>
-            </tr>
+            <table border="1">
 
-            <tr>
-                <td>✅</td>
-                <td>✅</td>
-                <td>✅</td>
-                <td>✅</td>
-                <td>✅</td>
-                <td>✅</td>
-                <td>✅</td>
-                <td>✅</td>
-                <td>✅</td>
-                <td>✅</td>
-                <td>✅</td>
-                <td>✅</td>
-                <td>✅</td>
-                <td>✅</td>
-                <td>✅</td>
-            </tr>
+                <tr>
+                    <th>Week 1</th>
+                    <th>Week 2</th>
+                    <th>Week 3</th>
+                    <th>Week 4</th>
+                    <th>Week 5</th>
+                    <th>Week 6</th>
+                    <th>Week 7</th>
+                    <th>Week 8</th>
+                    <th>Week 9</th>
+                    <th>Week 10</th>
+                    <th>Week 11</th>
+                    <th>Week 12</th>
+                    <th>Week 13</th>
+                    <th>Week 14</th>
+                    <th>Week 15</th>
+                </tr>
 
-        </table>
+                <tr>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+
+            </table>
+
+        </div>
 
     </div>
 
@@ -344,7 +434,9 @@
     <hr>
 
 
-    <!-- practice(실습) -->
+    <!-- =========================
+         Practice
+    ========================= -->
 
     <div id="practice">
 
@@ -357,7 +449,7 @@
         </p>
 
 
-        <h2>Chapter1 → OT</h2>
+        <h2 class="not-ready">Chapter1 → OT</h2>
 
         <a href="Chapter2/WelcomeChapter2.html">
             <h2>Chapter2</h2>
@@ -370,19 +462,19 @@
         <a href="Chapter4/WelcomeChapter4.html">
             <h2>Chapter4</h2>
         </a>
-        
+
         <a href="Chapter5/WelcomeChapter5.html">
             <h2>Chapter5</h2>
         </a>
-        
+
         <a href="Chapter6/WelcomeChapter6.html">
             <h2>Chapter6</h2>
         </a>
-        
+
         <a href="Chapter7/WelcomeChapter7.html">
             <h2>Chapter7</h2>
         </a>
-        
+
         <a href="Chapter8/WelcomeChapter8.html">
             <h2>Chapter8</h2>
         </a>
@@ -401,40 +493,65 @@
 
     </div>
 
+
     <hr>
 
-    <!-- 과제 섹션 -->
+
+    <!-- =========================
+         Assignment Section
+    ========================= -->
+
+    <div id="assignment">
+
+        <p><b>[MY ASSIGNMENTS]</b></p>
+
+        <h2>Assignment Archive</h2>
+
+        <div class="assignment-list">
 
 
-<div id="assignment">
+            <div class="assignment-card">
 
-    <p><b>[MY ASSIGNMENTS]</b></p>
-    <h2>Assignment Archive</h2>
+                <a href="./blog1.html">
+                    <h3>Assignment 01</h3>
+                </a>
 
-    <div class="assignment-list">
+                <p>HTML Practice</p>
 
-        <div class="assignment-card">
-            <a href ="./blog1.html"><h3>Assignment 01</h3></a>
-            <p>HTML Practice</p>
-            <span>✓ Completed</span>
+                <span>✓ Completed</span>
+
+            </div>
+
+
+            <div class="assignment-card">
+
+                <a href="./blog2.html">
+                    <h3>Assignment 02</h3>
+                </a>
+
+                <p>CSS Design</p>
+
+                <span>◷ In Progress</span>
+
+            </div>
+
+
+            <div class="assignment-card">
+
+                <a href="./assignment.html">
+                    <h3>Assignment 03</h3>
+                </a>
+
+                <p>My web site with jquery</p>
+
+                <span>◷ In Progress</span>
+
+            </div>
+
+
         </div>
-
-        <div class="assignment-card">
-            <a href ="./blog2.html"><h3>Assignment 02</h3></a>
-            <p>CSS Design</p>
-            <span>◷ In Progress</span>
-        </div>
-
-        <div class="assignment-card">
-            <a href ="./assignment.html"><h3>Assignment 03</h3></a>
-            <p>My web site with jquery</p>
-            <span>◷ In Progress</span>
-        </div>
-
 
     </div>
-</div>
-
 
 
 </body>
