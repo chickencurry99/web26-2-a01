@@ -5,28 +5,111 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>jQuery Basic</title>
+
+    <style>
+        body {
+            background-color: #E2E4E8;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F7;
+            border: 1px solid #C5CCD7;
+            border-radius: 10px;
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #34445C;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #64748B;
+        }
+
+        #description h3 b {
+            color: #40516B;
+        }
+
+        /* 구분선 */
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #B7C0CE;
+            margin: 0 auto;
+        }
+
+        label{color:#34445C;}
+    </style>
+
+    <script src="https://code.jquery.com/jquery-4.1.0.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            var clearQueue = false;
+            var goToEnd = false;
+
+            $('#clearQueue').change(function () {
+                clearQueue = $(this).prop('checked')
+            });
+            $('#goTOEnd').change(function () {
+                goToEnd = $(this).prop('checked')
+            });
+            $('#stopButton').click(function () {
+                $('box').stop(clearQueue, goToEnd)
+            });
+
+            $('#box').css({
+                width : 100,
+                height : 100,
+                background : '#3D5F8C'
+            });
+            setInterval(function(){
+                $('#box').animate({
+                    width:200
+                },1000).delay(1000).animate({
+                    width:100,
+                    height:100
+                },1000);
+            },3000);
+        });
+    </script>
     
 </head>
 
 <body>
-    <h2>05 시각 효과</h2>
-    <h4>5.1시각 효과 메서드</h4>
-    <h4><b>5.2애니메이션 효과</b></h4>
-    <p>. goToEnd매개변수를 사용하지 않고 애니메이션 진행 중에 stop()메서드를 사용하면 그 시점에서 애니메이션이 멈춥니다. <br>
-코드에서 width속성을 200px까지 증가시키라고 했지만, 현재 상태에서 멈추기 때문에 100px과 200px사이에 있습니다. <br>
 
-. 하지만 goToEnd매개변수를 사용하면 애니메이션이 멈추었을 때 animate()메서드에서 지정한 최종 수치로 변경해서 정지합니다. 
-</p>
+    <div id="description">
+        <h2>05 시각 효과</h2>
+        <h4>5.1시각 효과 메서드</h4>
+        <h4><b>5.2애니메이션 효과</b></h4>
+        <p>. goToEnd매개변수를 사용하지 않고 애니메이션 진행 중에 stop()메서드를 사용하면 그 시점에서 애니메이션이 멈춥니다. <br>
+        코드에서 width속성을 200px까지 증가시키라고 했지만, 현재 상태에서 멈추기 때문에 100px과 200px사이에 있습니다. <br>
+
+        . 하지만 goToEnd매개변수를 사용하면 애니메이션이 멈추었을 때 animate()메서드에서 지정한 최종 수치로 변경해서 정지합니다. 
+        </p>
+    </div>
     <hr>
-
+    <br>
     <!--입력 양식-->
     <label>clearQueue</label>
     <input id="clearQueue" type="checkbox">
-    <br>
+    <br><br>
     <label>goToEnd</label>
     <input id="goToEnd" type="checkbox">
-    <br>
-    <button id="stopButton">Stop</button>
+    <br><br>
+    <button id="stopButton">Stop</button><br><br>
     <!--애니메이션-->
     <div id="box"></div>
 

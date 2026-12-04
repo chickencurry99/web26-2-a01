@@ -5,34 +5,86 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Traditional Event - Default Event</title>
+
+    <style>
+        body {
+            background-color: #E2E4E8;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F7;
+            border: 1px solid #C5CCD7;
+            border-radius: 10px;
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #34445C;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #64748B;
+        }
+
+        #description h3 b {
+            color: #40516B;
+        }
+
+        /* 구분선 */
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #B7C0CE;
+            margin: 0 auto;
+        }
+    </style>
+
+
     <script>
         window.onload = function () {
-            let button = document.getElementById('button');
+            let button = document.getElementById('button1');
 
             button.onclick = function () {
                 return false;
             };
+            //동작 막음(기본 실행)
         };
     </script>
    
 </head>
 
 <body>
-    <a id="button" href="http://hanbit.co.kr">버튼</a>
-
-
+    <br>
+    <a id="button1" href="http://hanbit.co.kr">실행X_버튼</a><br>
+    <a id="button2" href="http://hanbit.co.kr">실행O_버튼</a>
+    <br>
+    <br>
     <hr>
-    <h2>04이벤트</h2>
-    <ol>
-        <li><b>이벤트 연결</b>
-            <ul>
-                <li>1인라인 이벤트 모델(문서 객체에 이벤트를 연결하는 방식) 사용하기</li>
-                <li>2script태그에 인라인 이벤트 모델 사용하기</li>
-                <li>3고전 이벤트 모델</li>
-            </ul>
-        </li>
-        <li>이벤트 사용</li>
-    </ol>
+    <br>
+    <div id="description">
+        <h2>04이벤트</h2>
+        <ol>
+            <li><b>이벤트 연결</b>
+                <ul>
+                    <li>1인라인 이벤트 모델(문서 객체에 이벤트를 연결하는 방식) 사용하기</li>
+                    <li>2script태그에 인라인 이벤트 모델 사용하기</li>
+                    <li>3고전 이벤트 모델</li>
+                </ul>
+            </li>
+            <li>이벤트 사용</li>
+        </ol>
+    </div>
 </body>
 
 </html>

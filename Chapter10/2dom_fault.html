@@ -5,25 +5,75 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document Object Model</title>
+
+    <style>
+        body {
+            background-color: #E2E4E8;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F7;
+            border: 1px solid #C5CCD7;
+            border-radius: 10px;
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #34445C;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #64748B;
+        }
+
+        #description h3 b {
+            color: #40516B;
+        }
+
+        /* 구분선 */
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #B7C0CE;
+            margin: 0 auto;
+        }
+
+    </style>
     
     <script>
-        document.querySelector('h1').style.backgroundColor = 'red';
+        document.querySelector('h1').style.backgroundColor = '#34445C';
 
-        document.querySelector('h2').style.color = 'red';
+        document.querySelector('h2').style.color = '#34445C';
     </script>
 </head>
 
 <body>
-    <h1>Process - 1</h1>
-    <h2>Process - 2</h2>
 
-    <hr>
-    <h2>01 문서객체모델(DOM)의 기본 용어와 개념</h2>
-    <ol>
-        <li>문서 객체 모델 기본 용어 <br><b>"어떻게 자바스크립트에서 문서 객체를 조작하나요?"</b></li>
-        <li>웹 페이지 실행 순서</li>
-    </ol>
-    <h4>적용안됨</h4>
+        <h1>Process - 1</h1>
+        <h2>Process - 2</h2>
+
+        <hr>
+        <br>
+    <div id="description">
+        <h2>01 문서객체모델(DOM)의 기본 용어와 개념</h2>
+        <ol>
+            <li>문서 객체 모델 기본 용어 <br><b>"어떻게 자바스크립트에서 문서 객체를 조작하나요?"</b></li>
+            <li>웹 페이지 실행 순서</li>
+        </ol>
+        <h4>적용안됨</h4>
+    </div>
 </body>
 
 </html>

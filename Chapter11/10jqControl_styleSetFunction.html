@@ -5,18 +5,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>jQuery Basic</title>
-    <script src="https://code.jQuery.com/jQuery-3.6.4.js"></script>
+
+    <style>
+        body {
+            background-color: #E2E4E8;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F7;
+            border: 1px solid #C5CCD7;
+            border-radius: 10px;
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #34445C;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #64748B;
+        }
+
+        #description h3 b {
+            color: #40516B;
+        }
+
+        /* 구분선 */
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #B7C0CE;
+            margin: 0 auto;
+        }
+
+    </style>
+    <script src="https://code.jquery.com/jquery-4.1.0.js"></script>
     <script>
         $(document).ready(function () {
             // 문서 객체를 추가합니다.
             let output = '';
+
             for (let i = 0; i < 256; i++) {
-                output += '<div></div>';
+                output += '<div class="gray"></div>';
             }
-            document.body.innerHTML = output;
-        
-            // 스타일을 적용합니다.
-            $('div').css({
+
+            // 기존 내용을 유지하면서 추가
+            document.body.innerHTML += output;
+
+            // 새로 생성한 div만 선택
+            $('.gray').css({
                 height: 2,
                 backgroundColor: function (i) {
                     return 'rgb(' + i + ',' + i + ',' + i + ')';
@@ -28,13 +77,20 @@
 </head>
 
 <body> 
-   <h4>3.2스타일 조작</h4>
-    <ol>
-        <li>속성 값을 입력해 속성 지정하기</li>
-        <li>객체를 입력해 속성 지정하기</li>
-        <li><b>함수를 이용해 속성 지정하기</b></li>
-    </ol>
+
+    <div id="description">
+        <h4>3.2스타일 조작</h4>
+            <ol>
+                <li>속성 값을 입력해 속성 지정하기</li>
+                <li>객체를 입력해 속성 지정하기</li>
+                <li><b>함수를 이용해 속성 지정하기</b></li>
+            </ol>
+    </div>
+
     <hr>
+    <br>
+
+    
 
 </body>
 

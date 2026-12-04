@@ -5,6 +5,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DOM Basic</title>
+
+    <style>
+        body {
+            background-color: #E2E4E8;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F7;
+            border: 1px solid #C5CCD7;
+            border-radius: 10px;
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #34445C;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #64748B;
+        }
+
+        #description h3 b {
+            color: #40516B;
+        }
+
+        /* 구분선 */
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #B7C0CE;
+            margin: 0 auto;
+        }
+    </style>
+
     <script>
         // 이벤트를 연결합니다.
         window.onload = function () {
@@ -15,8 +60,8 @@
                 // 변수를 선언합니다.
                 let header = headers[i];
                 // 문서 객체를 조작합니다.
-                header.style.color = 'orange';
-                header.style.background = 'red';
+                header.style.color = '#FFFFFF';
+                header.style.backgroundColor = '#34445C';
                 header.innerHTML = 'From JavaScript';
             }
         };
@@ -25,16 +70,20 @@
 </head>
 
 <body>
-    <h1>Header</h1>
-    <h1>Header</h1>
-    <h1>Header</h1>
 
-    <hr>
-    <h2>02문서 객체 선택</h2>
-    <h4>3querySelectorAll()메서드를 사용해 문서 객체 여러 개 선택하기</h4>
-    <p>. querySelectorAll()메서드는 문서 객체 여러 개 선택해 조작할 수 있음. 
-        문서 객체 여러개를 어떤 속성으로 선택하느냐만 다르지 사용방법은 모두 같음.
-    </p>
+        <h1>Header</h1>
+        <h1>Header</h1>
+        <h1>Header</h1>
+
+        <hr>
+        <br>
+    <div id="description">
+        <h2>02문서 객체 선택</h2>
+        <h4>3querySelectorAll()메서드를 사용해 문서 객체 여러 개 선택하기</h4>
+        <p>. querySelectorAll()메서드는 문서 객체 여러 개 선택해 조작할 수 있음. 
+            문서 객체 여러개를 어떤 속성으로 선택하느냐만 다르지 사용방법은 모두 같음.
+        </p>
+    </div>
 
 </body>
 

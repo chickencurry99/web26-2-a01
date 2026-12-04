@@ -5,18 +5,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>jQuery Basic</title>
-    <script src="https://code.jQuery.com/jQuery-3.6.4.js"></script>
+    <script src="https://code.jquery.com/jquery-4.1.0.js"></script>
     <style>
+        body {
+            background-color: #E2E4E8;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
         #box {
             width: 100px;
             height: 100px;
-            background-color: red;
+            background-color: #7F3545;
         }
 
         #box.hover {
-            background-color: blue;
+            background-color: #263D63;
             border-radius: 50px;
         }
+
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F7;
+            border: 1px solid #C5CCD7;
+            border-radius: 10px;
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #34445C;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #64748B;
+        }
+
+        #description h3 b {
+            color: #40516B;
+        }
+
+        /* 구분선 */
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #B7C0CE;
+            margin: 0 auto;
+        }
+
     </style>
     <script>
         $(document).ready(function () {
@@ -30,7 +73,9 @@
 </head>
 
 <body>
-    <h4>3.4클래스 조작</h4>
+    <div id="description">
+        <h4>3.4클래스 조작</h4>
+    </div>
     </hr>
 
     <div id="box"></div>

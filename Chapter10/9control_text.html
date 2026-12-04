@@ -1,42 +1,117 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DOM Basic</title>
+
+    <style>
+        body {
+            background-color: #E2E4E8;
+            font-family: '맑은 고딕', 돋움, sans-serif;
+        }
+
+        #description {
+            width: 70%;
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #F4F5F7;
+            border: 1px solid #C5CCD7;
+            border-radius: 10px;
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        #description h2 {
+            font-size: 15px;
+            color: #34445C;
+            margin: 5px 0 12px;
+            padding: 0;
+        }
+
+        #description h3 {
+            font-size: 13px;
+            font-weight: normal;
+            margin: 6px 0;
+            color: #64748B;
+        }
+
+        #description h3 b {
+            color: #40516B;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #B7C0CE;
+            margin: 15px 0;
+        }
+
+
+       h3{
+            color: #34445C;
+            font-size: 15px;
+        }
+
+        #textResult,#htmlResult{
+            color : #64748B;
+        }
+    </style>
+
     <script>
-        // 이벤트를 연결합니다.
         window.onload = function () {
-            // 변수를 선언합니다.
+
+            // 출력할 HTML 문자열
             let output = '';
+
             for (let i = 0; i < 10; i++) {
                 output += '<h1>Header - ' + i + '</h1>';
             }
 
-            // 문서 객체 내부의 글자를 변경합니다.
-            document.body.textContent = output;
-            // innerHTML 속성을 사용합니다.
-            // document.body.innerHTML = output;
+            // textContent 사용
+            document.getElementById('textResult').textContent = output;
+
+            // innerHTML 사용
+            document.getElementById('htmlResult').innerHTML = output;
+
         };
     </script>
-    
+
 </head>
 
 <body>
 
-    <hr>
-    <h2>03문서 객체 조작</h2>
-    <ol>
-        <li><b>글자 조작</b></li>
-        <li>스타일 조작</li>
-        <li>속성 조작</li>
-    </ol>
+    <div id="description">
+        <h2>03 문서 객체 조작</h2>
+        <ol>
+            <li><b>글자 조작</b></li>
+            <li>스타일 조작</li>
+            <li>속성 조작</li>
+        </ol>
 
-    <p>1textContext속성을 사용해 문서 객체 내부의 글자를 변경하면 입력한 글자가 body태그 내부에 바로 들어갑니다.<br>
-        2innerHTML속성을 사용하면 textContext속성과 달리 HTML태그를 적용해 내부 글자를 변경합니다.
-    </p>
+        <p>
+            1. textContent 속성을 사용하면 HTML 태그를 적용하지 않고 글자 그대로 출력합니다.<br>
+            2. innerHTML 속성을 사용하면 HTML 태그를 실제 요소로 적용합니다.
+        </p>
+    </div>
+
+    <hr>
+
+    <!-- textContent 결과 -->
+
+    <h3>① textContent 결과</h3>
+    <div id="textResult"></div>
+
+        <br>
+        <br>
+
+    <!-- innerHTML 결과 -->
+
+    <h3>② innerHTML 결과</h3>
+    <div id="htmlResult"></div>
+
 
 </body>
-
 </html>
